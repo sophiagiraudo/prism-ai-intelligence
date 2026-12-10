@@ -1452,15 +1452,30 @@ main:focus-visible {
 }
 
 /* ---------- Home: motion and extra photography ---------- */
-/* Model ticker above the header */
+/* Model ticker: a quiet price strip tucked under the header */
 .ticker {
   display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: min(100% - 2 * var(--s-5), var(--page));
+  margin: var(--s-3) auto 0;
+}
+.ticker-label {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.ticker-roll {
+  display: flex;
   overflow: hidden;
-  padding: var(--s-2) 0;
-  border-bottom: 1px solid var(--line);
-  background: rgb(255 255 255 / 0.5);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  min-width: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 .ticker-track {
   display: flex;
@@ -1469,7 +1484,7 @@ main:focus-visible {
   margin: 0;
   padding: 0 var(--s-6) 0 0;
   list-style: none;
-  animation: ticker 48s linear infinite;
+  animation: ticker 60s linear infinite;
 }
 .ticker:hover .ticker-track {
   animation-play-state: paused;
@@ -1479,18 +1494,18 @@ main:focus-visible {
   align-items: center;
   gap: var(--s-2);
   white-space: nowrap;
-  font-size: var(--t-sm);
+  font-size: var(--t-xs);
   color: var(--ink-3);
 }
 .ticker-track li::before {
   content: '';
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--prism);
 }
 .ticker-track b {
-  color: var(--ink);
+  color: var(--ink-2);
   font-weight: 600;
 }
 @keyframes ticker {
@@ -1621,7 +1636,7 @@ main:focus-visible {
   .ticker-track {
     animation: none;
   }
-  .ticker {
+  .ticker-roll {
     overflow-x: auto;
   }
 }
