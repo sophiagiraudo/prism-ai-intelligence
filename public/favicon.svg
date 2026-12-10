@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
   <defs>
-    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff6b4a"/><stop offset=".26" stop-color="#ffb547"/><stop offset=".5" stop-color="#3fd39a"/><stop offset=".74" stop-color="#3b9cf5"/><stop offset="1" stop-color="#8f6bf2"/>
+    <linearGradient id="h" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6c3ea"/><stop offset=".3" stop-color="#c9b0f6"/><stop offset=".58" stop-color="#8ecdf8"/><stop offset=".8" stop-color="#5fb4f2"/><stop offset="1" stop-color="#bdf1ec"/>
     </linearGradient>
+    <radialGradient id="g" cx=".32" cy=".26" r=".3">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="c"><circle cx="20" cy="20" r="18"/></clipPath>
   </defs>
-  <rect width="40" height="40" rx="9" fill="#eaf0f5"/>
-  <g transform="translate(2 4)">
-    <path d="M17 13.6L37 6.5V25.5L18.6 18.4z" fill="url(#s)"/>
-    <path d="M12.6 3.2a1.2 1.2 0 012.1 0L24.2 27.2a1.2 1.2 0 01-1.1 1.8H2.9a1.2 1.2 0 01-1.1-1.8z" fill="#0d1b2e"/>
-    <path d="M7.2 23.8L13.6 10.4" stroke="#eaf0f5" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="20" cy="20" r="18" fill="url(#h)"/>
+  <g clip-path="url(#c)">
+    <path d="M-2 -2H30L6 42H-2z" fill="#fff" fill-opacity=".38"/>
+    <circle cx="20" cy="20" r="18" fill="url(#g)"/>
   </g>
 </svg>

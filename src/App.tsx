@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { dataset, datasetErrors } from './data';
 import { setGuide, useGuide } from './components/Guide';
 import { Icon, PrismMark, Wordmark } from './components/ui';
@@ -170,7 +170,7 @@ function App() {
                 </p>
               </div>
             </div>
-            <div className="footer-giant" aria-hidden="true">
+            <div className="footer-giant" aria-hidden="true" style={{ '--giant-img': `url(${import.meta.env.BASE_URL}images/iridescent-face-sm.webp)` } as CSSProperties}>
               <PrismMark className="giant-mark" />
               <Wordmark />
             </div>
