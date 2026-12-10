@@ -15,7 +15,7 @@ function shouldPlay() {
   }
 }
 
-/** Entry animation: the prism bands fall into line, then a band of light sweeps the page open. */
+/** Entry animation: the orb appears, then blooms into the page and the hero photo. */
 export function useIntro() {
   const [playing] = useState(shouldPlay);
   const [done, setDone] = useState(false);
@@ -30,11 +30,10 @@ export function useIntro() {
 export function Intro() {
   return (
     <div className="intro" aria-hidden="true">
-      <div className="intro-curtain">
-        <PrismMark size={96} className="intro-mark" />
+      <div className="intro-lockup">
+        <PrismMark size={84} className="intro-mark" />
         <Wordmark className="intro-word" />
       </div>
-      <div className="intro-sweep" />
     </div>
   );
 }

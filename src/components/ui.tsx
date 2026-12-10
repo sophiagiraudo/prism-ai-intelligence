@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { dataset, PROVIDER_COLOR, PROVIDER_SHAPE, providerName } from '../data';
 import type { Model, ProviderId } from '../data/schema';
 import { t } from '../lib/i18n';
@@ -108,32 +108,20 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
   );
 }
 
-export const SPECTRUM = ['#ff6b4a', '#ffb547', '#3fd39a', '#3b9cf5', '#8f6bf2'];
+/** Brand colours, sampled from the iridescent hero photo: pink, lilac, sky, blue, aqua. */
+export const HOLO = ['#f6c3ea', '#c9b0f6', '#8ecdf8', '#5fb4f2', '#bdf1ec'];
 
-/** The mark: a prism sliced into three bands that sit out of line, like refracted light. They snap into one shape on hover. */
-export function PrismMark({ size = 30, className = '' }: { size?: number; className?: string }) {
-  const id = useId().replace(/:/g, '');
-  return (
-    <svg className={`prism-mark ${className}`} viewBox="-4 0 40 32" width={(size * 40) / 32} height={size} aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}s`} gradientUnits="userSpaceOnUse" x1="11" y1="2" x2="22" y2="11">
-          {SPECTRUM.map((c, i) => (
-            <stop key={c} offset={i / (SPECTRUM.length - 1)} stopColor={c} />
-          ))}
-        </linearGradient>
-      </defs>
-      <path className="pm-a" d="M16 2L20.6 10.6H11.4z" fill={`url(#${id}s)`} stroke={`url(#${id}s)`} />
-      <path className="pm-b pm-ink" d="M10.3 13H21.7L25.7 20.4H6.3z" />
-      <path className="pm-c pm-ink" d="M5.2 22.8H26.8L30.5 29.6H1.5z" />
-    </svg>
-  );
+/** The mark: a liquid iridescent orb, cut by one sharp facet like a prism. */
+export function PrismMark({ size, className = '' }: { size?: number; className?: string }) {
+  const style = size ? ({ '--pm': `${size}px` } as CSSProperties) : undefined;
+  return <span className={`prism-mark ${className}`} style={style} aria-hidden="true" />;
 }
 
-/** "prism" set in the brand weight, with a small spectrum prism for the dot of the i. */
+/** "prism" set in the brand weight. */
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <span className={`wordmark ${className}`}>
-      pr<span className="wm-i">ı</span>sm
+      prism
     </span>
   );
 }
