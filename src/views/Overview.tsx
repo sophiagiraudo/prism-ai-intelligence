@@ -100,12 +100,6 @@ export function Overview() {
             <span className="big">{num(totalVotes)}</span>
             {t('blind votes from people', 'votos a ciegas de personas')}
           </div>
-          <p className="credit">
-            {t('Photo', 'Foto')}:{' '}
-            <a href="https://unsplash.com/photos/OL6-oFdPNZ4" target="_blank" rel="noreferrer">
-              Maxim Berg / Unsplash
-            </a>
-          </p>
         </div>
       </section>
 
@@ -204,12 +198,6 @@ export function Overview() {
               {t(`Collected on ${shortDate(dataset.snapshot.accessed)}. Check the provider before you commit.`, `Relevado el ${shortDate(dataset.snapshot.accessed)}. Confirmá con el proveedor antes de decidir.`)}{' '}
               <a href={href('method')}>{t('How the data was collected', 'Cómo se relevaron los datos')}</a>
             </div>
-            <p className="credit">
-              {t('Photo', 'Foto')}:{' '}
-              <a href="https://unsplash.com/photos/jIBMSMs4_kA" target="_blank" rel="noreferrer">
-                Franck V. / Unsplash
-              </a>
-            </p>
           </div>
         </section>
       </div>
