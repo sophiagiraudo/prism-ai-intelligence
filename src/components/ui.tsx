@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 import { dataset, PROVIDER_COLOR, PROVIDER_SHAPE, providerName } from '../data';
 import type { Model, ProviderId } from '../data/schema';
 import { t } from '../lib/i18n';
@@ -111,19 +111,31 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
 /** Brand colours, sampled from the iridescent hero photo: pink, lilac, sky, blue, aqua. */
 export const HOLO = ['#f6c3ea', '#c9b0f6', '#8ecdf8', '#5fb4f2', '#bdf1ec'];
 
-/** The mark: a liquid iridescent orb cut like a gem, with a small prism at its heart.
-    The liquid turns underneath; the facets stay still, so the light seems to refract through them. */
+/** The mark: a liquid iridescent orb with a small glass pyramid set into it.
+    No outlines: the pyramid reads through light and shade alone, like a soft relief.
+    The liquid turns underneath while the pyramid stays still, so the light seems to move across it. */
 export function PrismMark({ size, className = '' }: { size?: number; className?: string }) {
   const style = size ? ({ '--pm': `${size}px` } as CSSProperties) : undefined;
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   return (
     <span className={`prism-mark ${className}`} style={style} aria-hidden="true">
       <svg className="pm-facets" viewBox="0 0 100 100">
-        <path d="M50 20V-20H-20V101.3L20 72z" fill="#fff" fillOpacity=".3" />
-        <path d="M50 20V-20H120V101.3L80 72z" fill="#fff" fillOpacity=".08" />
-        <path d="M20 72L-20 101.3V120H120V101.3L80 72z" fill="#2c3f8f" fillOpacity=".1" />
-        <path d="M50 20L20 72H50z" fill="#fff" fillOpacity=".55" />
-        <path d="M50 20L80 72H50z" fill="#fff" fillOpacity=".2" />
-        <path d="M50 20V0M20 72L9.7 79.6M80 72L90.3 79.6M50 20L80 72H20z" fill="none" stroke="#fff" strokeOpacity=".75" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        <defs>
+          <linearGradient id={`${id}l`} x1="35" y1="22" x2="38" y2="80" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#fff" stopOpacity=".85" />
+            <stop offset="1" stopColor="#fff" stopOpacity=".25" />
+          </linearGradient>
+          <linearGradient id={`${id}r`} x1="58" y1="22" x2="70" y2="78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#fff" stopOpacity=".3" />
+            <stop offset="1" stopColor="#3a4f9c" stopOpacity=".16" />
+          </linearGradient>
+          <filter id={`${id}s`} x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3.2" />
+          </filter>
+        </defs>
+        <path d="M52 24L25 75L54 86L83 75z" fill="#2c3f8f" fillOpacity=".22" filter={`url(#${id}s)`} />
+        <path d="M50 18L20 70L50 82z" fill={`url(#${id}l)`} />
+        <path d="M50 18L80 70L50 82z" fill={`url(#${id}r)`} />
       </svg>
     </span>
   );
