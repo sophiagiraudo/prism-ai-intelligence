@@ -1452,43 +1452,13 @@ main:focus-visible {
 }
 
 /* ---------- Home: motion and extra photography ---------- */
-.hero {
-  position: relative;
-  isolation: isolate;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  width: 46vw;
-  height: 46vw;
-  max-width: 620px;
-  max-height: 620px;
-  left: -12vw;
-  top: -8vw;
-  border-radius: 50%;
-  background: var(--prism);
-  opacity: 0.22;
-  filter: blur(90px);
-  animation: aurora 22s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-@keyframes aurora {
-  50% {
-    transform: translate(18vw, 6vw) scale(1.15);
-  }
-  100% {
-    transform: translate(6vw, 14vw) scale(0.9);
-  }
-}
-
-/* Model ticker under the hero */
+/* Model ticker above the header */
 .ticker {
   display: flex;
   overflow: hidden;
-  margin-top: var(--s-7);
-  padding: var(--s-3) 0;
-  border-block: 1px solid var(--line);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.5);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
@@ -1584,46 +1554,12 @@ main:focus-visible {
   color: var(--ink-3);
 }
 .stat-tile:hover,
-.panel.rule:hover,
 .task-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-2);
 }
 .task-card {
   transition: border-color var(--dur) var(--ease), box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
-}
-
-/* Three rules, beside a photo */
-.rules {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-7);
-  align-items: center;
-}
-.rules-photo {
-  position: relative;
-  aspect-ratio: 4 / 3.4;
-  border-radius: 28px;
-  overflow: hidden;
-  background: var(--canvas-deep);
-}
-.rules-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.rules-photo .float {
-  left: 6%;
-  bottom: 7%;
-  animation: float-bob 7s ease-in-out infinite;
-}
-.panel.rule {
-  display: flex;
-  gap: var(--s-4);
-  align-items: flex-start;
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), opacity 0.8s var(--ease);
 }
 
 /* Closing photo: the touch is the subject, keep it in frame */
@@ -1656,7 +1592,7 @@ main:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .photo-band img,
-    .rules-photo img {
+    .rules-band > img {
       animation: slow-pan linear both;
       animation-timeline: view();
     }
@@ -1672,8 +1608,7 @@ main:focus-visible {
 }
 
 @media (max-width: 900px) {
-  .numbers,
-  .rules {
+  .numbers {
     grid-template-columns: 1fr;
     gap: var(--s-6);
   }
@@ -1682,9 +1617,8 @@ main:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero::before,
-  .ticker-track,
-  .rules-photo .float {
+  .aurora span,
+  .ticker-track {
     animation: none;
   }
   .ticker {
@@ -1694,4 +1628,149 @@ main:focus-visible {
 
 html {
   overflow-x: clip;
+}
+
+/* Drifting iridescent light behind every page */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora span {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  opacity: 0.38;
+  will-change: transform;
+}
+.aurora span:nth-child(1) {
+  left: -20vmax;
+  top: -18vmax;
+  background: radial-gradient(circle, var(--holo-1), transparent 62%);
+  animation: drift-a 28s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(2) {
+  right: -22vmax;
+  top: 10vh;
+  background: radial-gradient(circle, var(--holo-3), transparent 62%);
+  animation: drift-b 34s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(3) {
+  left: 10vw;
+  bottom: -30vmax;
+  background: radial-gradient(circle, var(--holo-2), transparent 62%);
+  animation: drift-c 31s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(4) {
+  right: 5vw;
+  bottom: -25vmax;
+  background: radial-gradient(circle, var(--holo-5), transparent 62%);
+  animation: drift-a 39s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift-a {
+  to {
+    transform: translate(30vw, 25vh) scale(1.2);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(-35vw, 30vh) scale(0.85);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate(25vw, -35vh) scale(1.15);
+  }
+}
+
+/* Three rules: frosted cards over a full-width photo */
+.rules-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--s-7);
+  background: var(--ink);
+  isolation: isolate;
+}
+.rules-band > img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.rules-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(13 27 46 / 0.45), rgb(13 27 46 / 0.05) 45%, rgb(13 27 46 / 0.35));
+}
+.rules-head .eyebrow {
+  color: rgb(255 255 255 / 0.85);
+}
+.rules-head h2 {
+  color: #fff;
+  font-size: var(--t-2xl);
+  margin-top: var(--s-2);
+}
+.rules-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-4);
+  margin: var(--s-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rules-cards li {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  background: var(--frost);
+  backdrop-filter: blur(16px) saturate(1.3);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  transition: transform 0.4s var(--ease), opacity 0.8s var(--ease) var(--d, 0ms);
+}
+.rules-cards li:hover {
+  transform: translateY(-4px);
+}
+.rules-cards b {
+  color: var(--ink);
+  font-size: var(--t-lg);
+}
+.rule-n {
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-5);
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+@media (max-width: 900px) {
+  .rules-band {
+    padding: var(--s-5);
+    min-height: 0;
+  }
+  .rules-cards {
+    grid-template-columns: 1fr;
+    margin-top: var(--s-7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora span {
+    animation: none;
+  }
 }

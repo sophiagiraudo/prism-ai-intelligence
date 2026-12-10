@@ -37,7 +37,6 @@ export function Overview() {
   const labs = new Set(models.map((m) => m.provider)).size;
   const cheapest = [...models].sort((a, b) => blendedPrice(a) - blendedPrice(b))[0];
   const categories = Object.keys(dataset.arena.arenas.text?.categories ?? {}).length;
-  const ticker = [...models].sort((a, b) => (b.arenaScores.text?.overall?.rating ?? 0) - (a.arenaScores.text?.overall?.rating ?? 0));
   const compareIds = (top.length > 1 ? top : [...top, ...(groups[1] ?? []).map((e) => models.find((m) => m.id === e.id)!)])
     .slice(0, 3)
     .map((m) => m.id)
@@ -109,21 +108,6 @@ export function Overview() {
           </div>
         </div>
       </section>
-
-      {ticker.length > 0 && (
-        <div className="ticker" aria-label={t('Models in this comparison', 'Modelos en esta comparación')}>
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="ticker-track" aria-hidden={copy === 1 || undefined}>
-              {ticker.map((m) => (
-                <li key={m.id}>
-                  <b>{m.name}</b>
-                  <span className="num">{money(blendedPrice(m))} / 1M</span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      )}
 
       <div className="wrap">
         <section className="section" aria-labelledby="task-title">
@@ -234,33 +218,29 @@ export function Overview() {
           </div>
         </section>
 
-        <section className="section rules" aria-labelledby="how-title">
-          <div className="rules-photo" data-reveal>
-            <img src={img('robot-lotus-sm.webp')} srcSet={`${img('robot-lotus-sm.webp')} 800w, ${img('robot-lotus.webp')} 1600w`} sizes="(max-width: 900px) 100vw, 50vw" alt={t('A white robot sitting cross-legged, calm, in front of a round mirror.', 'Un robot blanco sentado con las piernas cruzadas, tranquilo, frente a un espejo redondo.')} loading="lazy" />
-            <div className="float">
-              <b>{t('No hype, just data', 'Sin humo, solo datos')}</b>
-              {t('We show what is measured, and say what is not.', 'Mostramos lo que está medido y avisamos lo que no.')}
+        <section className="section" aria-labelledby="how-title">
+          <div className="rules-band" data-reveal>
+            <img src={img('robot-lotus-sm.webp')} srcSet={`${img('robot-lotus-sm.webp')} 800w, ${img('robot-lotus.webp')} 1600w`} sizes="100vw" alt={t('A white robot sitting cross-legged, calm, in front of a round mirror.', 'Un robot blanco sentado con las piernas cruzadas, tranquilo, frente a un espejo redondo.')} loading="lazy" />
+            <div className="rules-head">
+              <p className="eyebrow">{t('No hype, just data', 'Sin humo, solo datos')}</p>
+              <h2 id="how-title">
+                {t('Three', 'Tres')} <span className="serif">{t('honest', 'reglas')}</span> {t('rules', 'honestas')}
+              </h2>
             </div>
-          </div>
-          <div>
-            <h2 id="how-title" data-reveal>{t('Three honest rules', 'Tres reglas honestas')}</h2>
-            <div className="stack" style={{ marginTop: 'var(--s-4)' }}>
+            <ol className="rules-cards">
               {[
                 { icon: 'scale' as const, title: t('Ties stay ties', 'Un empate es un empate'), body: t('If the margins of error overlap, there is no winner.', 'Si los márgenes de error se superponen, no hay ganador.') },
                 { icon: 'info' as const, title: t('Sources never blend', 'Las fuentes no se mezclan'), body: t('Benchmarks and votes sit side by side, never averaged.', 'Pruebas y votos van lado a lado, nunca promediados.') },
                 { icon: 'alert' as const, title: t('Gaps are shown', 'Los huecos se ven'), body: t('Missing data says “No data”. Nothing is guessed.', 'Si falta un dato dice “Sin datos”. Nada se inventa.') },
               ].map((rr, i) => (
-                <div className="panel rule" key={rr.title} data-reveal style={{ '--d': `${i * 110}ms` } as CSSProperties}>
-                  <Icon name={rr.icon} size={22} />
-                  <div>
-                    <h3 style={{ fontSize: 'var(--t-lg)' }}>{rr.title}</h3>
-                    <p className="muted small" style={{ marginTop: 4 }}>
-                      {rr.body}
-                    </p>
-                  </div>
-                </div>
+                <li key={rr.title} data-reveal style={{ '--d': `${200 + i * 120}ms` } as CSSProperties}>
+                  <span className="rule-n num">0{i + 1}</span>
+                  <Icon name={rr.icon} size={20} />
+                  <b>{rr.title}</b>
+                  <span>{rr.body}</span>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
