@@ -1,6 +1,7 @@
 // Pure functions behind Explore, Compare and the Decision lab. Covered by unit tests.
 import type { Model, ProviderId } from '../data/schema';
 import { blendedPrice } from './cost';
+import { t } from './i18n';
 import { getMeasure, taskById } from './measures';
 
 /* ---------- Ties ---------- */
@@ -71,19 +72,27 @@ export interface Criterion {
   get: (m: Model, taskId: string) => number | null;
 }
 
+const crit = (id: CriterionId, label: [string, string], help: [string, string], rest: Omit<Criterion, 'id' | 'label' | 'help'>): Criterion => ({
+  id,
+  get label() {
+    return t(...label);
+  },
+  get help() {
+    return t(...help);
+  },
+  ...rest,
+});
+
 export const CRITERIA: Criterion[] = [
-  { id: 'quality', label: 'Benchmark results', help: 'Artificial Analysis Intelligence Index.', better: 'higher', get: (m) => m.aa?.index ?? null },
-  {
-    id: 'preference',
-    label: 'People’s preference for your task',
-    help: 'LMArena rating in the main category for the task you picked.',
+  crit('quality', ['Benchmark results', 'Resultados en pruebas'], ['Artificial Analysis Intelligence Index.', 'Índice de inteligencia de Artificial Analysis.'], { better: 'higher', get: (m) => m.aa?.index ?? null }),
+  crit('preference', ['People’s preference for your task', 'Preferencia de la gente para tu tarea'], ['LMArena rating for the task you picked.', 'Nota de LMArena para la tarea que elegiste.'], {
     better: 'higher',
     get: (m, taskId) => getMeasure(taskById(taskId).measures[0]).get(m),
-  },
-  { id: 'price', label: 'Low price', help: 'Blended list price (3 input : 1 output). Compared on a log scale.', better: 'lower', log: true, get: (m) => blendedPrice(m) },
-  { id: 'speed', label: 'Speed', help: 'Minutes per task while running the Artificial Analysis index.', better: 'lower', get: (m) => m.aa?.minutesPerTask ?? null },
-  { id: 'context', label: 'Long inputs', help: 'Documented context window. Compared on a log scale.', better: 'higher', log: true, get: (m) => m.spec.contextTokens },
-  { id: 'images', label: 'Accepts images', help: '1 if the model takes image input, 0 if not.', better: 'higher', get: (m) => (m.spec.imageInput ? 1 : 0) },
+  }),
+  crit('price', ['Low price', 'Precio bajo'], ['Blended list price, on a log scale.', 'Precio combinado, en escala logarítmica.'], { better: 'lower', log: true, get: (m) => blendedPrice(m) }),
+  crit('speed', ['Speed', 'Velocidad'], ['Minutes per benchmark task.', 'Minutos por tarea de prueba.'], { better: 'lower', get: (m) => m.aa?.minutesPerTask ?? null }),
+  crit('context', ['Long inputs', 'Textos largos'], ['Context window, on a log scale.', 'Ventana de contexto, en escala logarítmica.'], { better: 'higher', log: true, get: (m) => m.spec.contextTokens }),
+  crit('images', ['Accepts images', 'Acepta imágenes'], ['Whether it can read images.', 'Si puede leer imágenes.'], { better: 'higher', get: (m) => (m.spec.imageInput ? 1 : 0) }),
 ];
 
 export type Weights = Record<CriterionId, number>;

@@ -45,7 +45,7 @@ await journey('Explore: keyboard selects a chart point', async () => {
 
 await journey('Explore: missing data is listed, not plotted', async () => {
   await p.goto(base + '#/explore?y=aa.index', { waitUntil: 'networkidle' });
-  await p.getByText(/Not plotted, no data.*Gemini 3\.8 Flash/).waitFor();
+  await p.getByText(/Not plotted \(no data\).*Gemini 3\.8 Flash/).waitFor();
   assert.equal(await p.locator('.chart .mark').count(), 10);
 });
 
@@ -63,7 +63,7 @@ await journey('Compare: shared link restores three models and shows ties', async
 
 await journey('Decision lab: price-only weights put a budget model first', async () => {
   await p.goto(base + '#/decide?w=0,0,5,0,0,0', { waitUntil: 'networkidle' });
-  const first = await p.locator('ol li').first().innerText();
+  const first = await p.getByRole('list', { name: 'Ranked shortlist' }).locator('li').first().innerText();
   assert.match(first, /Haiku|Luna/);
   await p.getByRole('button', { name: 'Reset weights' }).click();
   assert.doesNotMatch(p.url(), /w=/);
@@ -89,7 +89,28 @@ await journey('Mobile: menu opens and navigates', async () => {
   await p.goto(base + '#/overview', { waitUntil: 'networkidle' });
   await p.getByRole('button', { name: 'Menu' }).click();
   await p.getByRole('link', { name: 'Cost calculator' }).click();
-  await p.getByRole('heading', { name: /month of use/ }).waitFor();
+  await p.getByRole('heading', { name: /What would a month cost/ }).waitFor();
+});
+
+await journey('Language: switching to Spanish translates the page and is remembered', async () => {
+  await p.setViewportSize({ width: 1280, height: 900 });
+  await p.goto(base + '#/costs', { waitUntil: 'networkidle' });
+  await p.getByRole('button', { name: 'ES', exact: true }).click();
+  await p.getByRole('heading', { name: '¿Cuánto costaría un mes?' }).waitFor();
+  assert.equal(await p.evaluate(() => document.documentElement.lang), 'es');
+  await p.reload({ waitUntil: 'networkidle' });
+  await p.getByRole('heading', { name: '¿Cuánto costaría un mes?' }).waitFor();
+  await p.getByRole('button', { name: 'EN', exact: true }).click();
+  await p.getByRole('heading', { name: 'What would a month cost?' }).waitFor();
+});
+
+await journey('Guide: steps show by default and can be hidden', async () => {
+  await p.goto(base + '#/explore', { waitUntil: 'networkidle' });
+  await p.getByRole('complementary', { name: 'How to use this page' }).waitFor();
+  await p.getByRole('button', { name: 'Hide the guide' }).click();
+  assert.equal(await p.getByRole('complementary', { name: 'How to use this page' }).count(), 0);
+  await p.getByRole('button', { name: /Guide/ }).click();
+  await p.getByRole('complementary', { name: 'How to use this page' }).waitFor();
 });
 
 await b.close();

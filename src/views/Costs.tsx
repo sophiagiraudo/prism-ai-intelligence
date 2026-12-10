@@ -1,9 +1,11 @@
 import { dataset, models, PROVIDER_COLOR } from '../data';
+import { Guide } from '../components/Guide';
 import { Icon, ModelName, PageHead } from '../components/ui';
 import { downloadText, toCsv } from '../lib/analysis';
-import { estimate, EXCLUSIONS, PRESETS, type Workload } from '../lib/cost';
+import { estimate, exclusions, PRESETS, type Workload } from '../lib/cost';
 import { money, num, shortDate } from '../lib/format';
 import { useParamSetter, useRoute } from '../lib/router';
+import { t } from '../lib/i18n';
 
 const clampInt = (v: string | null, def: number, max: number) => {
   const n = Math.round(Number(v));
@@ -42,52 +44,53 @@ export function Costs() {
 
   return (
     <div className="wrap">
-      <PageHead eyebrow="Cost calculator" title="What would a month of use cost?" lede="Describe a typical request and how many you expect per month. PRISM multiplies it out at each model’s official list price." />
+      <PageHead eyebrow={t('Cost calculator', 'Costos')} title={t('What would a month cost?', '¿Cuánto costaría un mes?')} lede={t('Describe a typical request and how many per month. PRISM does the math for every model.', 'Describí un pedido típico y cuántos hacés por mes. PRISM hace la cuenta para cada modelo.')} />
+      <Guide page="costs" />
 
       <div className="panel">
-        <div className="row" role="group" aria-label="Example workloads" style={{ marginBottom: 'var(--s-4)' }}>
-          <span className="small muted">Start from an example:</span>
+        <div className="row" role="group" aria-label={t('Example workloads', 'Ejemplos de uso')} style={{ marginBottom: 'var(--s-4)' }} data-step="1">
+          <span className="small muted">{t('Start from an example:', 'Empezá con un ejemplo:')}</span>
           {PRESETS.map((p) => (
             <button key={p.id} type="button" className="pill" aria-pressed={preset?.id === p.id} onClick={() => set({ in: String(p.workload.inputTokens), out: String(p.workload.outputTokens), req: String(p.workload.requestsPerMonth) })}>
               {p.label}
             </button>
           ))}
         </div>
-        <div className="grid-3">
-          {numberField('in', 'Tokens sent per request', w.inputTokens, 'Your prompt, instructions and any documents. 1,000 tokens ≈ 750 English words.')}
-          {numberField('out', 'Tokens written per request', w.outputTokens, 'The answer, including any thinking the model bills as output.')}
-          {numberField('req', 'Requests per month', w.requestsPerMonth, `About ${num(w.requestsPerMonth / 30)} a day.`)}
+        <div className="grid-3" data-step="2">
+          {numberField('in', t('Tokens sent per request', 'Tokens enviados por pedido'), w.inputTokens, t('Your prompt and documents. 1,000 tokens ≈ 750 words.', 'Tu pedido y documentos. 1.000 tokens ≈ 750 palabras.'))}
+          {numberField('out', t('Tokens written per request', 'Tokens escritos por pedido'), w.outputTokens, t('The answer, including thinking.', 'La respuesta, incluido el razonamiento.'))}
+          {numberField('req', t('Requests per month', 'Pedidos por mes'), w.requestsPerMonth, t(`About ${num(w.requestsPerMonth / 30)} a day.`, `Unos ${num(w.requestsPerMonth / 30)} por día.`))}
         </div>
         <div className="row" style={{ marginTop: 'var(--s-4)' }}>
           <label className="check">
             <input type="checkbox" checked={w.offPeak} onChange={(e) => set({ offpeak: e.target.checked ? '1' : null })} />
-            DeepSeek at off-peak hours (half price)
+            {t('DeepSeek at off-peak hours (half price)', 'DeepSeek fuera de hora pico (mitad de precio)')}
           </label>
           <label className="check">
             <input type="checkbox" checked={w.date === SCHEDULE_DATE} onChange={(e) => set({ from: e.target.checked ? 'next' : null })} />
-            Use prices from {shortDate(SCHEDULE_DATE)} (Gemini 3.8 Flash goes up)
+            {t(`Use prices from ${shortDate(SCHEDULE_DATE)} (Gemini 3.8 Flash goes up)`, `Usar precios desde el ${shortDate(SCHEDULE_DATE)} (sube Gemini 3.8 Flash)`)}
           </label>
         </div>
       </div>
 
       <div className="spread" style={{ marginTop: 'var(--s-5)', alignItems: 'center' }}>
-        <h2 style={{ fontSize: 'var(--t-xl)' }}>Estimated monthly bill</h2>
+        <h2 style={{ fontSize: 'var(--t-xl)' }} data-step="3">{t('Estimated monthly bill', 'Costo mensual estimado')}</h2>
         <button type="button" className="btn btn-sm" onClick={exportCsv}>
-          <Icon name="download" size={14} /> Download estimate (CSV)
+          <Icon name="download" size={14} /> {t('Download estimate (CSV)', 'Descargar estimación (CSV)')}
         </button>
       </div>
       <div className="table-wrap" style={{ marginTop: 'var(--s-3)' }}>
         <table>
-          <caption className="sr-only">Monthly cost by model, cheapest first</caption>
+          <caption className="sr-only">{t('Monthly cost by model, cheapest first', 'Costo mensual por modelo, del más barato al más caro')}</caption>
           <thead>
             <tr>
-              <th scope="col">Model</th>
+              <th scope="col">{t('Model', 'Modelo')}</th>
               <th scope="col" style={{ width: '34%' }}>
-                <span className="sr-only">Bar</span>
+                <span className="sr-only">{t('Bar', 'Barra')}</span>
               </th>
-              <th scope="col" className="r">Per month</th>
-              <th scope="col" className="r">Per request</th>
-              <th scope="col">Notes</th>
+              <th scope="col" className="r">{t('Per month', 'Por mes')}</th>
+              <th scope="col" className="r">{t('Per request', 'Por pedido')}</th>
+              <th scope="col">{t('Notes', 'Notas')}</th>
             </tr>
           </thead>
           <tbody>
@@ -96,7 +99,7 @@ export function Costs() {
                 <td>
                   <ModelName model={r.model} />
                   <span className="muted xs num" style={{ display: 'block', marginLeft: 20 }}>
-                    {money(r.inputRate)} in · {money(r.outputRate)} out
+                    {money(r.inputRate)} {t('in', 'entrada')} · {money(r.outputRate)} {t('out', 'salida')}
                   </span>
                 </td>
                 <td style={{ verticalAlign: 'middle' }}>
@@ -109,11 +112,11 @@ export function Costs() {
                 <td className="small" style={{ minWidth: 200 }}>
                   {r.fit === 'too-long' && (
                     <span className="tag tag-warn" style={{ marginBottom: 4 }}>
-                      <Icon name="alert" size={12} /> Over the limit
+                      <Icon name="alert" size={12} /> {t('Over the limit', 'Supera el límite')}
                     </span>
                   )}
-                  {r.fit === 'unknown' && <span className="tag" style={{ marginBottom: 4 }}>Limits unconfirmed</span>}
-                  <span className="muted" style={{ display: 'block' }}>{r.notes.filter((n) => !n.startsWith('This request') && !n.startsWith('Context or')).join(' ')}</span>
+                  {r.fit === 'unknown' && <span className="tag" style={{ marginBottom: 4 }}>{t('Limits unconfirmed', 'Límites sin confirmar')}</span>}
+                  <span className="muted" style={{ display: 'block' }}>{(r.fit === 'fits' ? r.notes : r.notes.slice(0, -1)).join(' ')}</span>
                 </td>
               </tr>
             ))}
@@ -123,20 +126,20 @@ export function Costs() {
 
       <div className="grid-2" style={{ marginTop: 'var(--s-5)', alignItems: 'start' }}>
         <div className="panel">
-          <h2>Not included in these numbers</h2>
+          <h2>{t('Not included', 'No incluye')}</h2>
           <ul className="prose small">
-            {EXCLUSIONS.map((e) => (
+            {exclusions().map((e) => (
               <li key={e}>{e}</li>
             ))}
           </ul>
         </div>
         <div className="panel">
-          <h2>How it’s calculated</h2>
+          <h2>{t('How it’s calculated', 'Cómo se calcula')}</h2>
           <p className="small" style={{ marginTop: 8 }}>
-            <code>(tokens sent × input price + tokens written × output price) ÷ 1,000,000 × requests</code>
+            <code>{t('(tokens sent × input price + tokens written × output price) ÷ 1,000,000 × requests', '(tokens enviados × precio entrada + tokens escritos × precio salida) ÷ 1.000.000 × pedidos')}</code>
           </p>
           <p className="muted small" style={{ marginTop: 10 }}>
-            Prices are list prices in US dollars from each provider’s page, collected on {shortDate(dataset.snapshot.accessed)}. Tiered prices (long prompts, off-peak hours, announced changes) are applied when your inputs trigger them. Real bills also depend on how many tokens your text turns into, which differs between models.
+            {t(`Official US-dollar list prices from ${shortDate(dataset.snapshot.accessed)}. Special tiers apply when your inputs trigger them.`, `Precios oficiales en dólares al ${shortDate(dataset.snapshot.accessed)}. Las tarifas especiales se aplican cuando tus datos las activan.`)}
           </p>
         </div>
       </div>

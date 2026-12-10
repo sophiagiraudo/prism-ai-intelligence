@@ -7,6 +7,8 @@ import { blendedPrice } from '../lib/cost';
 import { money, num, shortDate, tokens } from '../lib/format';
 import { MEASURES, type Measure } from '../lib/measures';
 import { useParamSetter, useRoute } from '../lib/router';
+import { Guide, NextStep } from '../components/Guide';
+import { t, tx } from '../lib/i18n';
 
 const ARENA_MEASURES = MEASURES.filter((m) => m.source === 'arena');
 
@@ -15,19 +17,19 @@ function profile(m: Model) {
   const strengths: string[] = [];
   const limits: string[] = [];
   const topIn = ARENA_MEASURES.filter((ms) => tieGroups(arenaIntervals(models, ms.id))[0]?.some((e) => e.id === m.id)).map((ms) => ms.label);
-  if (topIn.length) strengths.push(`In the top group for ${topIn.length} of ${ARENA_MEASURES.length} preference categories (${topIn.slice(0, 3).join(', ')}${topIn.length > 3 ? '…' : ''}).`);
+  if (topIn.length) strengths.push(t(`Top group in ${topIn.length} of ${ARENA_MEASURES.length} categories (${topIn.slice(0, 3).join(', ')}${topIn.length > 3 ? '…' : ''}).`, `Grupo líder en ${topIn.length} de ${ARENA_MEASURES.length} categorías (${topIn.slice(0, 3).join(', ')}${topIn.length > 3 ? '…' : ''}).`));
   const byPrice = [...models].sort((a, b) => blendedPrice(a) - blendedPrice(b));
   const pos = byPrice.findIndex((x) => x.id === m.id);
-  if (pos < 3) strengths.push(`One of the three lowest list prices of the ${models.length} models.`);
-  if (pos >= models.length - 3) limits.push(`One of the three highest list prices of the ${models.length} models.`);
+  if (pos < 3) strengths.push(t(`One of the 3 cheapest of ${models.length} models.`, `Uno de los 3 más baratos de ${models.length} modelos.`));
+  if (pos >= models.length - 3) limits.push(t(`One of the 3 most expensive of ${models.length} models.`, `Uno de los 3 más caros de ${models.length} modelos.`));
   const aaRank = [...models].filter((x) => x.aa).sort((a, b) => b.aa!.index - a.aa!.index).findIndex((x) => x.id === m.id);
-  if (aaRank >= 0 && aaRank < 3) strengths.push(`Top-three benchmark index (${m.aa!.index}).`);
-  if (m.openWeights) strengths.push('Open weights: can be run on your own hardware.');
-  if (!m.aa) limits.push('Not tested by Artificial Analysis, so there’s no benchmark score.');
+  if (aaRank >= 0 && aaRank < 3) strengths.push(t(`Top-3 benchmark score (${m.aa!.index}).`, `Top 3 en pruebas (${m.aa!.index}).`));
+  if (m.openWeights) strengths.push(t('Open weights: runs on your own hardware.', 'Pesos abiertos: se puede correr en tu propio equipo.'));
+  if (!m.aa) limits.push(t('No benchmark score (not tested by Artificial Analysis).', 'Sin puntaje en pruebas (Artificial Analysis no lo evaluó).'));
   const unrated = (['text', 'vision', 'webdev'] as const).filter((a) => !m.arenaScores[a]);
-  if (unrated.length) limits.push(`No people’s-preference rating in: ${unrated.map((a) => ({ text: 'text chat', vision: 'image understanding', webdev: 'web apps' })[a]).join(', ')}.`);
-  if (!m.spec.imageInput) limits.push('Doesn’t accept images.');
-  if (m.spec.contextTokens === null) limits.push('Context window not confirmed.');
+  if (unrated.length) limits.push(`${t('No people’s rating in', 'Sin nota de la gente en')}: ${unrated.map((a) => ({ text: t('text chat', 'chat de texto'), vision: t('images', 'imágenes'), webdev: t('web apps', 'apps web') })[a]).join(', ')}.`);
+  if (!m.spec.imageInput) limits.push(t('Doesn’t accept images.', 'No acepta imágenes.'));
+  if (m.spec.contextTokens === null) limits.push(t('Context window not confirmed.', 'Ventana de contexto sin confirmar.'));
   return { strengths, limits };
 }
 
@@ -59,7 +61,7 @@ export function Compare() {
         <th scope="row">
           {ms.label}
           <span className="muted xs" style={{ display: 'block', fontWeight: 400 }}>
-            {ms.arenaId === 'text' ? 'Text arena' : ms.arenaId === 'vision' ? 'Vision arena' : 'WebDev arena'}
+            {ms.arenaId === 'text' ? t('Text arena', 'Arena de texto') : ms.arenaId === 'vision' ? t('Vision arena', 'Arena de imágenes') : t('WebDev arena', 'Arena WebDev')}
           </span>
         </th>
         {scores.map((s, i) => {
@@ -72,9 +74,9 @@ export function Compare() {
             <td key={i} className="num">
               {num(s.rating)} <span className="muted xs">±{num((s.upper - s.lower) / 2)}</span>
               <div style={{ marginTop: 4 }}>
-                {clearLead && <span className="tag tag-ok">Clearly ahead</span>}
-                {isBest && !clearLead && valid.length > 1 && <span className="tag">Tied at the top</span>}
-                {tiedWithBest && <span className="tag">Tied at the top</span>}
+                {clearLead && <span className="tag tag-ok">{t('Clearly ahead', 'Claramente adelante')}</span>}
+                {isBest && !clearLead && valid.length > 1 && <span className="tag">{t('Tied at the top', 'Empate arriba')}</span>}
+                {tiedWithBest && <span className="tag">{t('Tied at the top', 'Empate arriba')}</span>}
               </div>
             </td>
           );
@@ -85,14 +87,15 @@ export function Compare() {
 
   return (
     <div className="wrap">
-      <PageHead eyebrow="Compare" title="Two or three models, side by side" lede="Prices, limits, benchmark results and people’s ratings in one table. “Tied” means the margins of error overlap." />
+      <PageHead eyebrow={t('Compare', 'Comparar')} title={t('Models side by side', 'Modelos lado a lado')} lede={t('Prices, limits and scores in one place. “Tied” means the margins of error overlap.', 'Precios, límites y notas en un solo lugar. “Empate” quiere decir que los márgenes de error se superponen.')} />
+      <Guide page="compare" />
 
-      <div className="grid-3" role="group" aria-label="Models to compare">
+      <div className="grid-3" role="group" aria-label={t('Models to compare', 'Modelos a comparar')} data-step="1">
         {Array.from({ length: slots }, (_, i) => (
           <label className="field" key={i}>
-            <span>Model {i + 1}</span>
+            <span>{t('Model', 'Modelo')} {i + 1}</span>
             <select className="select" value={ids[i] ?? ''} onChange={(e) => setSlot(i, e.target.value)}>
-              <option value="">{ids[i] ? 'Remove this model' : 'Choose a model…'}</option>
+              <option value="">{ids[i] ? t('Remove this model', 'Quitar este modelo') : t('Choose a model…', 'Elegí un modelo…')}</option>
               {models.map((m) => (
                 <option key={m.id} value={m.id} disabled={ids.includes(m.id) && ids[i] !== m.id}>
                   {m.name} — {providerName(m.provider)}
@@ -105,45 +108,45 @@ export function Compare() {
 
       {picked.length < 2 ? (
         <div className="panel empty" style={{ marginTop: 'var(--s-5)' }} role="status">
-          <p>Choose at least two models to see them side by side.</p>
+          <p>{t('Choose at least two models, or try an example:', 'Elegí al menos dos modelos, o probá con un ejemplo:')}</p>
           <div className="row" style={{ justifyContent: 'center', marginTop: 'var(--s-4)' }}>
             <button type="button" className="btn btn-sm" onClick={() => set({ m: 'claude-sonnet-5-5,gpt-6-2-sol,gemini-4-hydrogen' })}>
-              Try three mid-priced models
+              {t('Three mid-priced models', 'Tres de precio medio')}
             </button>
             <button type="button" className="btn btn-sm" onClick={() => set({ m: 'claude-haiku-5-5,gpt-6-luna,deepseek-v4-1-flash' })}>
-              Try three budget models
+              {t('Three budget models', 'Tres económicos')}
             </button>
           </div>
         </div>
       ) : (
         <>
-          <div className="grid-3" style={{ marginTop: 'var(--s-5)' }}>
+          <div className="grid-3" style={{ marginTop: 'var(--s-5)' }} data-step="2">
             {picked.map((m) => {
               const p = profile(m);
               return (
                 <article className="panel" key={m.id}>
                   <ModelName model={m} sub />
-                  <p className="small" style={{ marginTop: 10 }}>{m.tagline}</p>
-                  <h3 className="eyebrow" style={{ marginTop: 'var(--s-4)', marginBottom: 6 }}>Strengths in this data</h3>
+                  <p className="small" style={{ marginTop: 10 }}>{tx(m.tagline)}</p>
+                  <h3 className="eyebrow" style={{ marginTop: 'var(--s-4)', marginBottom: 6 }}>{t('Strengths', 'Fortalezas')}</h3>
                   {p.strengths.length ? (
                     <ul className="prose small" style={{ marginTop: 0 }}>
                       {p.strengths.map((s) => <li key={s}>{s}</li>)}
                     </ul>
                   ) : (
-                    <p className="muted small">No standout result in this snapshot.</p>
+                    <p className="muted small">{t('Nothing stands out in this data.', 'Nada se destaca en estos datos.')}</p>
                   )}
-                  <h3 className="eyebrow" style={{ marginTop: 'var(--s-4)', marginBottom: 6 }}>Limits and gaps</h3>
+                  <h3 className="eyebrow" style={{ marginTop: 'var(--s-4)', marginBottom: 6 }}>{t('Limits and gaps', 'Límites y huecos')}</h3>
                   {p.limits.length ? (
                     <ul className="prose small" style={{ marginTop: 0 }}>
                       {p.limits.map((s) => <li key={s}>{s}</li>)}
                     </ul>
                   ) : (
-                    <p className="muted small">None flagged.</p>
+                    <p className="muted small">{t('None flagged.', 'Ninguno marcado.')}</p>
                   )}
                   {m.caveats?.map((c) => (
                     <p className="note note-warn" key={c} style={{ marginTop: 'var(--s-3)' }}>
                       <Icon name="alert" />
-                      <span>{c}</span>
+                      <span>{tx(c)}</span>
                     </p>
                   ))}
                 </article>
@@ -151,40 +154,40 @@ export function Compare() {
             })}
           </div>
 
-          <section className="section" aria-labelledby="t-price">
-            <h2 id="t-price">Price and limits</h2>
-            <p className="lede">US dollars per million tokens, from each provider’s official price page.</p>
+          <section className="section" aria-labelledby="t-price" data-step="3">
+            <h2 id="t-price">{t('Price and limits', 'Precio y límites')}</h2>
+            <p className="lede">{t('US dollars per million tokens, official prices.', 'Dólares por millón de tokens, precios oficiales.')}</p>
             <div className="table-wrap">
               <table className="fixed">
                 <thead>
                   <tr>
-                    <th scope="col">Item</th>
+                    <th scope="col">{t('Item', 'Dato')}</th>
                     {picked.map((m) => <th scope="col" key={m.id}>{m.name}</th>)}
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Input</th>{picked.map((m) => <Cell key={m.id}>{money(m.pricing.input)}</Cell>)}</tr>
-                  <tr><th scope="row">Output</th>{picked.map((m) => <Cell key={m.id}>{money(m.pricing.output)}</Cell>)}</tr>
-                  <tr><th scope="row">Cached input</th>{picked.map((m) => <Cell key={m.id}>{m.pricing.cachedInput === null ? <Missing /> : money(m.pricing.cachedInput)}</Cell>)}</tr>
-                  <tr><th scope="row">Blended (3:1)</th>{picked.map((m) => <Cell key={m.id}>{money(blendedPrice(m))}</Cell>)}</tr>
+                  <tr><th scope="row">{t('Input', 'Entrada')}</th>{picked.map((m) => <Cell key={m.id}>{money(m.pricing.input)}</Cell>)}</tr>
+                  <tr><th scope="row">{t('Output', 'Salida')}</th>{picked.map((m) => <Cell key={m.id}>{money(m.pricing.output)}</Cell>)}</tr>
+                  <tr><th scope="row">{t('Cached input', 'Entrada en caché')}</th>{picked.map((m) => <Cell key={m.id}>{m.pricing.cachedInput === null ? <Missing /> : money(m.pricing.cachedInput)}</Cell>)}</tr>
+                  <tr><th scope="row">{t('Blended (3:1)', 'Combinado (3:1)')}</th>{picked.map((m) => <Cell key={m.id}>{money(blendedPrice(m))}</Cell>)}</tr>
                   <tr>
-                    <th scope="row">Pricing notes</th>
+                    <th scope="row">{t('Pricing notes', 'Notas de precio')}</th>
                     {picked.map((m) => (
                       <td key={m.id} className="small">
-                        {[m.pricing.note, m.pricing.longPrompt?.note, m.pricing.scheduled && `From ${shortDate(m.pricing.scheduled.from)}: ${money(m.pricing.scheduled.input)} input / ${money(m.pricing.scheduled.output)} output.`].filter(Boolean).join(' ') || '—'}
+                        {[m.pricing.note && tx(m.pricing.note), m.pricing.longPrompt?.note && tx(m.pricing.longPrompt.note), m.pricing.scheduled && t(`From ${shortDate(m.pricing.scheduled.from)}: ${money(m.pricing.scheduled.input)} input / ${money(m.pricing.scheduled.output)} output.`, `Desde el ${shortDate(m.pricing.scheduled.from)}: ${money(m.pricing.scheduled.input)} entrada / ${money(m.pricing.scheduled.output)} salida.`)].filter(Boolean).join(' ') || '—'}
                       </td>
                     ))}
                   </tr>
-                  <tr><th scope="row">Context window</th>{picked.map((m) => <Cell key={m.id}>{m.spec.contextTokens === null ? <Missing /> : tokens(m.spec.contextTokens)}</Cell>)}</tr>
-                  <tr><th scope="row">Max output</th>{picked.map((m) => <Cell key={m.id}>{m.spec.maxOutputTokens === null ? <Missing /> : tokens(m.spec.maxOutputTokens)}</Cell>)}</tr>
-                  <tr><th scope="row">Accepts images</th>{picked.map((m) => <td key={m.id}>{m.spec.imageInput ? 'Yes' : 'No'}</td>)}</tr>
-                  <tr><th scope="row">Open weights</th>{picked.map((m) => <td key={m.id}>{m.openWeights ? 'Yes' : 'No'}</td>)}</tr>
-                  <tr><th scope="row">Knowledge cutoff</th>{picked.map((m) => <td key={m.id}>{m.spec.knowledgeCutoff ? shortDate(m.spec.knowledgeCutoff) : <Missing />}</td>)}</tr>
+                  <tr><th scope="row">{t('Context window', 'Ventana de contexto')}</th>{picked.map((m) => <Cell key={m.id}>{m.spec.contextTokens === null ? <Missing /> : tokens(m.spec.contextTokens)}</Cell>)}</tr>
+                  <tr><th scope="row">{t('Max output', 'Salida máxima')}</th>{picked.map((m) => <Cell key={m.id}>{m.spec.maxOutputTokens === null ? <Missing /> : tokens(m.spec.maxOutputTokens)}</Cell>)}</tr>
+                  <tr><th scope="row">{t('Accepts images', 'Acepta imágenes')}</th>{picked.map((m) => <td key={m.id}>{m.spec.imageInput ? t('Yes', 'Sí') : 'No'}</td>)}</tr>
+                  <tr><th scope="row">{t('Open weights', 'Pesos abiertos')}</th>{picked.map((m) => <td key={m.id}>{m.openWeights ? t('Yes', 'Sí') : 'No'}</td>)}</tr>
+                  <tr><th scope="row">{t('Knowledge cutoff', 'Conocimiento hasta')}</th>{picked.map((m) => <td key={m.id}>{m.spec.knowledgeCutoff ? shortDate(m.spec.knowledgeCutoff) : <Missing />}</td>)}</tr>
                   <tr>
-                    <th scope="row">Sources</th>
+                    <th scope="row">{t('Sources', 'Fuentes')}</th>
                     {picked.map((m) => (
                       <td key={m.id} className="small">
-                        <SourceLink id={m.pricing.source}>Prices</SourceLink> · <SourceLink id={m.spec.source}>Specs</SourceLink>
+                        <SourceLink id={m.pricing.source}>{t('Prices', 'Precios')}</SourceLink> · <SourceLink id={m.spec.source}>{t('Specs', 'Ficha')}</SourceLink>
                       </td>
                     ))}
                   </tr>
@@ -194,38 +197,38 @@ export function Compare() {
           </section>
 
           <section className="section" aria-labelledby="t-aa">
-            <h2 id="t-aa">Benchmark results</h2>
+            <h2 id="t-aa">{t('Benchmark results', 'Resultados en pruebas')}</h2>
             <p className="lede">
-              Artificial Analysis runs the same nine tests on every model. <SourceLink id="aa-index">Source</SourceLink>
+              {t('The same nine tests on every model.', 'Las mismas nueve pruebas para cada modelo.')} <SourceLink id="aa-index">{t('Source', 'Fuente')}</SourceLink>
             </p>
             <div className="table-wrap">
               <table className="fixed">
                 <thead>
                   <tr>
-                    <th scope="col">Measure</th>
+                    <th scope="col">{t('Measure', 'Medida')}</th>
                     {picked.map((m) => <th scope="col" key={m.id}>{m.name}</th>)}
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">Intelligence Index</th>{picked.map((m) => <Cell key={m.id}>{m.aa ? m.aa.index : <Missing why="Not on the Artificial Analysis leaderboard" />}</Cell>)}</tr>
-                  <tr><th scope="row">Cost per index task</th>{picked.map((m) => <Cell key={m.id}>{m.aa ? money(m.aa.costPerTask) : <Missing />}</Cell>)}</tr>
-                  <tr><th scope="row">Minutes per task</th>{picked.map((m) => <Cell key={m.id}>{m.aa ? num(m.aa.minutesPerTask, 1) : <Missing />}</Cell>)}</tr>
-                  <tr><th scope="row">Setting tested</th>{picked.map((m) => <td key={m.id} className="small">{m.aa?.variant ?? '—'}</td>)}</tr>
+                  <tr><th scope="row">{t('Intelligence Index', 'Índice de inteligencia')}</th>{picked.map((m) => <Cell key={m.id}>{m.aa ? m.aa.index : <Missing why={t('Not on the Artificial Analysis leaderboard', 'No está en el ranking de Artificial Analysis')} />}</Cell>)}</tr>
+                  <tr><th scope="row">{t('Cost per task', 'Costo por tarea')}</th>{picked.map((m) => <Cell key={m.id}>{m.aa ? money(m.aa.costPerTask) : <Missing />}</Cell>)}</tr>
+                  <tr><th scope="row">{t('Minutes per task', 'Minutos por tarea')}</th>{picked.map((m) => <Cell key={m.id}>{m.aa ? num(m.aa.minutesPerTask, 1) : <Missing />}</Cell>)}</tr>
+                  <tr><th scope="row">{t('Setting tested', 'Configuración probada')}</th>{picked.map((m) => <td key={m.id} className="small">{m.aa ? tx(m.aa.variant) : '—'}</td>)}</tr>
                 </tbody>
               </table>
             </div>
           </section>
 
           <section className="section" aria-labelledby="t-arena">
-            <h2 id="t-arena">People’s preference</h2>
+            <h2 id="t-arena">{t('People’s preference', 'Preferencia de la gente')}</h2>
             <p className="lede">
-              LMArena ratings from blind votes, with ± the 95% margin. Ratings from different arenas use different scales, so compare across a row, not down a column. <SourceLink id="arena">Source</SourceLink>
+              {t('Blind-vote ratings, ± the 95% margin. Compare across a row, not down a column.', 'Notas de votos a ciegas, ± el margen de 95%. Compará a lo largo de una fila, no de una columna.')} <SourceLink id="arena">{t('Source', 'Fuente')}</SourceLink>
             </p>
             <div className="table-wrap">
               <table className="fixed">
                 <thead>
                   <tr>
-                    <th scope="col">Category</th>
+                    <th scope="col">{t('Category', 'Categoría')}</th>
                     {picked.map((m) => <th scope="col" key={m.id}>{m.name}</th>)}
                   </tr>
                 </thead>
@@ -233,6 +236,7 @@ export function Compare() {
               </table>
             </div>
           </section>
+          <NextStep page="compare" />
         </>
       )}
     </div>
