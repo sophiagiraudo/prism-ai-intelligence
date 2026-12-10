@@ -111,10 +111,22 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
 /** Brand colours, sampled from the iridescent hero photo: pink, lilac, sky, blue, aqua. */
 export const HOLO = ['#f6c3ea', '#c9b0f6', '#8ecdf8', '#5fb4f2', '#bdf1ec'];
 
-/** The mark: a liquid iridescent orb, cut by one sharp facet like a prism. */
+/** The mark: a liquid iridescent orb cut like a gem, with a small prism at its heart.
+    The liquid turns underneath; the facets stay still, so the light seems to refract through them. */
 export function PrismMark({ size, className = '' }: { size?: number; className?: string }) {
   const style = size ? ({ '--pm': `${size}px` } as CSSProperties) : undefined;
-  return <span className={`prism-mark ${className}`} style={style} aria-hidden="true" />;
+  return (
+    <span className={`prism-mark ${className}`} style={style} aria-hidden="true">
+      <svg className="pm-facets" viewBox="0 0 100 100">
+        <path d="M50 20V-20H-20V101.3L20 72z" fill="#fff" fillOpacity=".3" />
+        <path d="M50 20V-20H120V101.3L80 72z" fill="#fff" fillOpacity=".08" />
+        <path d="M20 72L-20 101.3V120H120V101.3L80 72z" fill="#2c3f8f" fillOpacity=".1" />
+        <path d="M50 20L20 72H50z" fill="#fff" fillOpacity=".55" />
+        <path d="M50 20L80 72H50z" fill="#fff" fillOpacity=".2" />
+        <path d="M50 20V0M20 72L9.7 79.6M80 72L90.3 79.6M50 20L80 72H20z" fill="none" stroke="#fff" strokeOpacity=".75" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </span>
+  );
 }
 
 /** "prism" set in the brand weight. */
