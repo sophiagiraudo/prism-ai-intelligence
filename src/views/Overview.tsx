@@ -8,7 +8,7 @@ import { Tiers } from '../components/Tiers';
 import { Icon, ModelName } from '../components/ui';
 import { arenaIntervals, tieGroups } from '../lib/analysis';
 import { blendedPrice } from '../lib/cost';
-import { money, num, shortDate } from '../lib/format';
+import { money, num } from '../lib/format';
 import { t } from '../lib/i18n';
 import { getMeasure, TASKS, taskById } from '../lib/measures';
 import { href, useParamSetter, useRoute } from '../lib/router';
@@ -241,17 +241,6 @@ export function Overview() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="photo-band" data-reveal>
-            <img src={img('touch-child-sm.webp')} srcSet={`${img('touch-child-sm.webp')} 800w, ${img('touch-child.webp')} 1600w`} sizes="100vw" alt={t('A child touches the fingertip of a white robot hand.', 'Una nena toca con el dedo la mano de un robot blanco.')} loading="lazy" />
-            <div className="float">
-              <b>{t('A snapshot, not a live feed', 'Una foto del momento, no datos en vivo')}</b>
-              {t(`Collected on ${shortDate(dataset.snapshot.accessed)}. Check the provider before you commit.`, `Relevado el ${shortDate(dataset.snapshot.accessed)}. Confirmá con el proveedor antes de decidir.`)}{' '}
-              <a href={href('method')}>{t('How the data was collected', 'Cómo se relevaron los datos')}</a>
-            </div>
           </div>
         </section>
       </div>

@@ -107,7 +107,6 @@ function App() {
         {t('Skip to content', 'Ir al contenido')}
       </a>
       <Aurora />
-      <Ticker />
       <header className={`topbar${scrolled ? ' scrolled' : ''}`}>
         <div className="wrap topbar-inner">
           <a className="brand" href={href('overview')} aria-label={t('PRISM home', 'Inicio de PRISM')}>
@@ -139,6 +138,7 @@ function App() {
           </div>
         </div>
       </header>
+      <Ticker />
       <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
         {view}
       </main>
@@ -172,6 +172,10 @@ function App() {
                   {t('Arena ratings from', 'Rankings de Arena al')} {shortDate(dataset.arena.importedAt)}
                   <br />
                   {t('Prices checked on', 'Precios revisados el')} {shortDate(dataset.snapshot.accessed)}
+                </p>
+                <p>
+                  {t('A snapshot, not a live feed: check the provider before you commit.', 'Es una foto del momento, no datos en vivo: confirmá con el proveedor antes de decidir.')}{' '}
+                  <a href={href('method')}>{t('How the data was collected', 'Cómo se relevaron los datos')}</a>
                 </p>
               </div>
             </div>
