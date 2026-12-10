@@ -58,5 +58,14 @@ for (const [arena, { config, categories }] of Object.entries(ARENAS)) {
     console.log(`${arena.padEnd(6)} ${m.id.padEnd(22)} ${Object.keys(snapshot.models[m.id][arena]).length} categories`);
   }
 }
-await writeFile(new URL('../data/arena-snapshot.json', import.meta.url), JSON.stringify(snapshot, null, 2) + '\n');
-console.log('wrote data/arena-snapshot.json');
+// Keep the previous import date when Arena has not changed, so a daily run with no news
+// leaves the file untouched (and the scheduled workflow opens no pull request).
+const file = new URL('../data/arena-snapshot.json', import.meta.url);
+const previous = await readFile(file, 'utf8').then(JSON.parse, () => null);
+const strip = (s) => JSON.stringify({ ...s, importedAt: null });
+if (previous && strip(previous) === strip(snapshot)) {
+  console.log(`Arena unchanged since ${previous.importedAt}: nothing written.`);
+} else {
+  await writeFile(file, JSON.stringify(snapshot, null, 2) + '\n');
+  console.log('wrote data/arena-snapshot.json');
+}

@@ -1,0 +1,61 @@
+# Daily refresh of the Arena (LMArena) ratings.
+# Reads the public Hugging Face dataset (no key, no cost). If the ratings changed it runs
+# every check and opens a pull request: nothing reaches main without a human merge.
+# Needs: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+name: Update Arena ratings
+on:
+  schedule:
+    - cron: '0 9 * * *' # 06:00 in Argentina
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: arena-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run data:arena
+      - id: diff
+        name: Did Arena change?
+        run: |
+          if git diff --quiet -- data/arena-snapshot.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes in Arena today."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm run data:build
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm run typecheck && npm run lint && npm test && npm run build
+      - if: steps.diff.outputs.changed == 'true'
+        name: Open a pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          day=$(date -u +%Y-%m-%d)
+          branch="arena/$day"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/arena-snapshot.json src/data/dataset.json
+          git commit -m "Datos: rankings de Arena al $day"
+          git push origin "$branch"
+          url=$(gh pr create --base main --head "$branch" \
+            --title "Rankings de Arena al $day" \
+            --body "Actualización automática desde el dataset público de LMArena (CC BY 4.0). Pasaron typecheck, lint, tests y build. Los precios no cambian: siguen siendo manuales.")
+          # Older automatic PRs that were never merged are now out of date: close them.
+          gh pr list --state open --json number,headRefName \
+            --jq ".[] | select(.headRefName | startswith(\"arena/\")) | select(.headRefName != \"$branch\") | .number" |
+          while read -r n; do
+            gh pr close "$n" --delete-branch --comment "Reemplazado por $url"
+          done

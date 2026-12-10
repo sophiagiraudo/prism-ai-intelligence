@@ -1,19 +1,19 @@
-/* PRISM design tokens. Direction "Clear light": icy canvas, ink navy, one petrol accent.
+/* PRISM design tokens. Direction "Clear light": off-white canvas, ink navy, one petrol accent.
    Iridescence lives only in photography and the brand mark. */
 :root {
   /* Surfaces */
-  --canvas: #eaf0f5;
-  --canvas-deep: #dde6ee;
+  --canvas: #f8f7f4;
+  --canvas-deep: #eeece7;
   --surface: #ffffff;
-  --surface-2: #f5f8fb;
+  --surface-2: #fbfaf8;
   --frost: rgb(255 255 255 / 0.72);
 
   /* Ink */
   --ink: #0d1b2e;
   --ink-2: #33445a;
   --ink-3: #56657a; /* ≥ 4.5:1 on canvas and white */
-  --line: #d3dde7;
-  --line-strong: #b4c3d2;
+  --line: #e3e0d9;
+  --line-strong: #c7c2b8;
 
   /* Accent (UI only — never used as a chart series) */
   --accent: #0b5f7a;

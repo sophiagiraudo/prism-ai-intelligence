@@ -166,7 +166,9 @@ function App() {
                   <a href="https://artificialanalysis.ai/" target="_blank" rel="noreferrer">Artificial Analysis</a> · <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noreferrer">LMArena</a> (CC BY 4.0)
                 </p>
                 <p>
-                  {t('Data updated', 'Datos actualizados al')} {shortDate(dataset.snapshot.accessed)}
+                  {t('Arena ratings from', 'Rankings de Arena al')} {shortDate(dataset.arena.importedAt)}
+                  <br />
+                  {t('Prices checked on', 'Precios revisados el')} {shortDate(dataset.snapshot.accessed)}
                 </p>
               </div>
             </div>
