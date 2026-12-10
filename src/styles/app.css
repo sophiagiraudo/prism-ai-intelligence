@@ -943,14 +943,13 @@ main:focus-visible {
   filter: blur(calc(var(--pm) * 0.06));
   animation: orb-swirl 9s linear infinite;
 }
-/* The mirrored facets turn slowly against the liquid, like a kaleidoscope tube; a soft highlight and inner shade give the orb volume */
+/* The mirrored facets stay still over the moving liquid, like a kaleidoscope; a soft highlight and inner shade give the orb volume */
 .pm-facets {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  animation: orb-swirl 60s linear infinite reverse;
 }
 .prism-mark::after {
   content: '';
@@ -967,9 +966,6 @@ main:focus-visible {
 }
 .brand:hover .prism-mark::before {
   animation-duration: 2.4s;
-}
-.brand:hover .pm-facets {
-  animation-duration: 12s;
 }
 .brand {
   gap: 9px;
@@ -1446,7 +1442,6 @@ main:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .prism-mark::before,
-  .pm-facets,
   .footer-giant .giant-mark,
   .footer-giant .wordmark,
   .intro,
