@@ -88,7 +88,7 @@ await journey('Mobile: menu opens and navigates', async () => {
   await p.setViewportSize({ width: 375, height: 800 });
   await p.goto(base + '#/overview', { waitUntil: 'networkidle' });
   await p.getByRole('button', { name: 'Menu' }).click();
-  await p.getByRole('link', { name: 'Cost calculator' }).click();
+  await p.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Cost calculator' }).click();
   await p.getByRole('heading', { name: /What would a month cost/ }).waitFor();
 });
 
@@ -111,6 +111,16 @@ await journey('Guide: steps show by default and can be hidden', async () => {
   assert.equal(await p.getByRole('complementary', { name: 'How to use this page' }).count(), 0);
   await p.getByRole('button', { name: /Guide/ }).click();
   await p.getByRole('complementary', { name: 'How to use this page' }).waitFor();
+});
+
+await journey('Intro: plays once per session on the home, then gets out of the way', async () => {
+  const q = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  await q.goto(base + '#/overview');
+  await q.locator('.intro').waitFor();
+  await q.locator('.intro').waitFor({ state: 'detached', timeout: 4000 });
+  await q.reload({ waitUntil: 'networkidle' });
+  assert.equal(await q.locator('.intro').count(), 0);
+  await q.close();
 });
 
 await b.close();

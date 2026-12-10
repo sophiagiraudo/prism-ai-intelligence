@@ -1,5 +1,6 @@
 import { dataset, models } from '../data';
 import { Guide } from '../components/Guide';
+import { Intro, useIntro } from '../components/Intro';
 import { LiquidImage } from '../components/LiquidImage';
 import { Tiers } from '../components/Tiers';
 import { Icon, ModelName } from '../components/ui';
@@ -18,6 +19,7 @@ const toTasks = (e: { preventDefault: () => void }) => {
 
 export function Overview() {
   const { params } = useRoute();
+  const intro = useIntro();
   const set = useParamSetter('overview');
   const task = taskById(params.get('task'));
   const primary = getMeasure(task.measures[0]);
@@ -42,10 +44,11 @@ export function Overview() {
 
   return (
     <>
-      <section className="hero wrap" aria-labelledby="hero-title">
+      {intro.overlay && <Intro />}
+      <section className={`hero wrap${intro.playing ? ' entering' : ''}`} aria-labelledby="hero-title">
         <div>
           <p className="eyebrow">
-            {t('Independent AI model comparison', 'Comparador independiente de IA')} · {t('data from', 'datos al')} {shortDate(dataset.snapshot.accessed)}
+            {t('Independent AI model comparison', 'Comparador independiente de IA')}
           </p>
           <h1 id="hero-title">
             {t('Pick an AI model', 'Elegí un modelo de IA')} <span className="serif">{t('with the evidence', 'con la evidencia')}</span> {t('in view.', 'a la vista.')}

@@ -30,6 +30,8 @@
 
   /* Brand iridescence — logo and image overlays only */
   --prism: linear-gradient(115deg, #ffd7c2 0%, #f6f1c9 22%, #c8f0e4 45%, #bfe0fb 68%, #e9d6f7 100%);
+  --spectrum: linear-gradient(180deg, #ff6b4a, #ffb547 26%, #3fd39a 50%, #3b9cf5 74%, #8f6bf2);
+  --iris-soft: linear-gradient(110deg, #fff6f1, #eefaf5 40%, #eef5fd 70%, #f6f0fd);
 
   /* Type */
   --font-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;

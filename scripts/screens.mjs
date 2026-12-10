@@ -17,6 +17,7 @@ const b = await chromium.launch();
 let problems = 0;
 for (const w of widths) {
   const p = await b.newPage({ viewport: { width: w, height: w < 500 ? 844 : 960 } });
+  await p.addInitScript(() => sessionStorage.setItem('prism-intro', '1'));
   p.on('console', (m) => { if (m.type() === 'error') { problems++; console.log(`console error @${w}: ${m.text()}`); } });
   p.on('pageerror', (e) => { problems++; console.log(`page error @${w}: ${e.message}`); });
   for (const [name, hash] of views) {

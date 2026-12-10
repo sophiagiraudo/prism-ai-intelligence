@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { dataset, datasetErrors } from './data';
 import { setGuide, useGuide } from './components/Guide';
-import { Icon, PrismMark } from './components/ui';
+import { Icon, PrismMark, Wordmark } from './components/ui';
 import { shortDate } from './lib/format';
 import { setLang, t, useLang } from './lib/i18n';
 import { href, useRoute, type RouteId } from './lib/router';
@@ -109,10 +109,7 @@ function App() {
         <div className="wrap topbar-inner">
           <a className="brand" href={href('overview')} aria-label={t('PRISM home', 'Inicio de PRISM')}>
             <PrismMark />
-            <span>
-              <span className="brand-word">PRISM</span>
-              <small>{t('AI model intelligence', 'Inteligencia de modelos de IA')}</small>
-            </span>
+            <Wordmark />
           </a>
           <button type="button" className="btn btn-sm menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>
             <Icon name={menu ? 'close' : 'menu'} size={14} /> {t('Menu', 'Menú')}
@@ -142,21 +139,47 @@ function App() {
       <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
         {view}
       </main>
-      <footer>
-        <div className="wrap cols">
-          <div>
-            <p style={{ color: 'var(--ink)', fontWeight: 600 }}>PRISM</p>
-            <p>{t('An independent portfolio project by Sofía Giraudo. Not affiliated with any AI lab or data source.', 'Un proyecto de portfolio independiente de Sofía Giraudo. Sin relación con ningún laboratorio de IA ni fuente de datos.')}</p>
-          </div>
-          <div>
-            <p>{t('Data snapshot', 'Datos al')}: <span className="num">{shortDate(dataset.snapshot.accessed)}</span>.</p>
-            <p>
-              {t('Benchmarks', 'Pruebas')}: <a href="https://artificialanalysis.ai/" target="_blank" rel="noreferrer">Artificial Analysis</a>. {t('Votes', 'Votos')}: <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noreferrer">LMArena</a> (CC BY 4.0).
-            </p>
-          </div>
-          <div>
-            <p>{t('Photos from Unsplash', 'Fotos de Unsplash')} (Maxim Berg, Franck V., Katja Ano, Aideal Hwa).</p>
-            <p><a href={href('method')}>{t('Methodology', 'Metodología')}</a> · <a href={href('style')}>{t('Style guide', 'Guía de estilo')}</a></p>
+      <footer className="site-footer">
+        <div className="wrap">
+          <div className="footer-card">
+            <div className="footer-top">
+              <div>
+                <a className="brand" href={href('overview')} aria-label={t('PRISM home', 'Inicio de PRISM')}>
+                  <PrismMark size={24} />
+                  <Wordmark />
+                </a>
+                <p>{t('Compare AI models by price, tests and people’s votes.', 'Compará modelos de IA por precio, pruebas y votos de la gente.')}</p>
+              </div>
+              <nav aria-label={t('Footer', 'Pie de página')}>
+                <p className="footer-h">{t('Explore', 'Explorá')}</p>
+                <ul>
+                  {nav().map((n) => (
+                    <li key={n.id}>
+                      <a href={href(n.id)}>{n.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <div>
+                <p className="footer-h">{t('Sources', 'Fuentes')}</p>
+                <p>
+                  <a href="https://artificialanalysis.ai/" target="_blank" rel="noreferrer">Artificial Analysis</a> · <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noreferrer">LMArena</a> (CC BY 4.0)
+                </p>
+                <p>
+                  {t('Data updated', 'Datos actualizados al')} {shortDate(dataset.snapshot.accessed)}
+                </p>
+              </div>
+            </div>
+            <div className="footer-giant" aria-hidden="true">
+              <PrismMark className="giant-mark" />
+              <Wordmark />
+            </div>
+            <div className="footer-bottom">
+              <span>{t('Independent portfolio project by Sofía Giraudo. Not affiliated with any AI lab.', 'Proyecto de portfolio independiente de Sofía Giraudo. Sin relación con ningún laboratorio de IA.')}</span>
+              <span>
+                {t('Photos', 'Fotos')}: Unsplash (Maxim Berg, Franck V., Katja Ano, Aideal Hwa) · <a href={href('style')}>{t('Style guide', 'Guía de estilo')}</a>
+              </span>
+            </div>
           </div>
         </div>
       </footer>
