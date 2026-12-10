@@ -1,0 +1,1742 @@
+{
+  "generatedAt": "2026-12-10",
+  "snapshot": {
+    "accessed": "2026-12-09",
+    "note": "Static snapshot. Prices and scores were read by hand from the official pages listed below on the access date, except Arena ratings, which are imported by scripts/import-arena.mjs from the public CC-BY-4.0 dataset."
+  },
+  "sources": {
+    "price-anthropic": {
+      "name": "Anthropic — Claude API pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "kind": "official-pricing",
+      "accessed": "2026-12-09"
+    },
+    "spec-anthropic": {
+      "name": "Anthropic — Models overview",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "kind": "official-spec",
+      "accessed": "2026-12-09"
+    },
+    "price-openai": {
+      "name": "OpenAI — API pricing",
+      "url": "https://openai.com/api/pricing/",
+      "kind": "official-pricing",
+      "accessed": "2026-12-09"
+    },
+    "spec-openai": {
+      "name": "OpenAI — Models",
+      "url": "https://developers.openai.com/api/docs/models",
+      "kind": "official-spec",
+      "accessed": "2026-12-09"
+    },
+    "price-google": {
+      "name": "Google — Gemini Developer API pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "kind": "official-pricing",
+      "accessed": "2026-12-09"
+    },
+    "spec-google": {
+      "name": "Google — Gemini API models",
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "kind": "official-spec",
+      "accessed": "2026-12-09"
+    },
+    "price-deepseek": {
+      "name": "DeepSeek — Models & Pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "kind": "official-pricing",
+      "accessed": "2026-12-09"
+    },
+    "weights-deepseek": {
+      "name": "Hugging Face — deepseek-ai/DeepSeek-V4.1-Flash (MIT licence)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "kind": "official-spec",
+      "accessed": "2026-12-09"
+    },
+    "aa-index": {
+      "name": "Artificial Analysis — LLM Leaderboard (Intelligence Index v5.0.2)",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "kind": "independent-benchmark",
+      "accessed": "2026-12-09",
+      "terms": "Free data requires attribution to https://artificialanalysis.ai/. Values transcribed by hand from the public leaderboard; no scraping or API key used."
+    },
+    "arena": {
+      "name": "LMArena — Arena leaderboard dataset (style control)",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "methodology": "https://arena.ai/blog/style-control/",
+      "kind": "human-preference",
+      "accessed": "2026-12-09",
+      "terms": "CC-BY-4.0. Imported through the Hugging Face datasets-server API."
+    }
+  },
+  "providers": {
+    "anthropic": {
+      "name": "Anthropic"
+    },
+    "openai": {
+      "name": "OpenAI"
+    },
+    "google": {
+      "name": "Google"
+    },
+    "deepseek": {
+      "name": "DeepSeek"
+    }
+  },
+  "arena": {
+    "source": "lmarena-ai/leaderboard-dataset",
+    "license": "CC-BY-4.0",
+    "importedAt": "2026-12-10T02:41:48.153Z",
+    "arenas": {
+      "text": {
+        "config": "text_style_control",
+        "categories": {
+          "overall": {
+            "modelsRanked": 427,
+            "publishDate": "2026-11-22"
+          },
+          "coding": {
+            "modelsRanked": 422,
+            "publishDate": "2026-11-22"
+          },
+          "creative_writing": {
+            "modelsRanked": 425,
+            "publishDate": "2026-11-22"
+          },
+          "hard_prompts": {
+            "modelsRanked": 427,
+            "publishDate": "2026-11-22"
+          },
+          "math": {
+            "modelsRanked": 410,
+            "publishDate": "2026-11-22"
+          },
+          "instruction_following": {
+            "modelsRanked": 427,
+            "publishDate": "2026-11-22"
+          },
+          "multi_turn": {
+            "modelsRanked": 425,
+            "publishDate": "2026-11-22"
+          },
+          "longer_query": {
+            "modelsRanked": 405,
+            "publishDate": "2026-11-22"
+          },
+          "non_english": {
+            "modelsRanked": 427,
+            "publishDate": "2026-11-22"
+          },
+          "expert": {
+            "modelsRanked": 376,
+            "publishDate": "2026-11-22"
+          }
+        }
+      },
+      "vision": {
+        "config": "vision_style_control",
+        "categories": {
+          "overall": {
+            "modelsRanked": 170,
+            "publishDate": "2026-11-25"
+          }
+        }
+      },
+      "webdev": {
+        "config": "webdev",
+        "categories": {
+          "overall": {
+            "modelsRanked": 166,
+            "publishDate": "2026-12-08"
+          }
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "tagline": "Anthropic's most capable model, for demanding reasoning and long agentic work.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "imageInput": true,
+        "knowledgeCutoff": "2026-06",
+        "source": "spec-anthropic"
+      },
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cachedInput": 0.2,
+        "source": "price-anthropic"
+      },
+      "aa": {
+        "variant": "Max, default fallback",
+        "index": 65,
+        "costPerTask": 26.54,
+        "minutesPerTask": 41.2
+      },
+      "arena": {
+        "text": "Claude Fable 5.2 (Max)",
+        "vision": "Claude Fable 5.2 (Max)",
+        "webdev": "Claude Fable 5.2 (xHigh)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1502.2,
+            "lower": 1493.8,
+            "upper": 1510.6,
+            "votes": 5842,
+            "rank": 8,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          },
+          "coding": {
+            "rating": 1525.4,
+            "lower": 1506.3,
+            "upper": 1544.5,
+            "votes": 958,
+            "rank": 31,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          },
+          "creative_writing": {
+            "rating": 1524.7,
+            "lower": 1507,
+            "upper": 1542.5,
+            "votes": 1254,
+            "rank": 1,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          },
+          "expert": {
+            "rating": 1532.1,
+            "lower": 1502.8,
+            "upper": 1561.4,
+            "votes": 393,
+            "rank": 13,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          },
+          "hard_prompts": {
+            "rating": 1516,
+            "lower": 1505.3,
+            "upper": 1526.8,
+            "votes": 3462,
+            "rank": 14,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          },
+          "instruction_following": {
+            "rating": 1499.8,
+            "lower": 1485.5,
+            "upper": 1514.1,
+            "votes": 1833,
+            "rank": 9,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          },
+          "longer_query": {
+            "rating": 1516.3,
+            "lower": 1503.2,
+            "upper": 1529.3,
+            "votes": 2283,
+            "rank": 8,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          },
+          "math": {
+            "rating": 1508.9,
+            "lower": 1475.3,
+            "upper": 1542.5,
+            "votes": 286,
+            "rank": 10,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          },
+          "multi_turn": {
+            "rating": 1485,
+            "lower": 1464.6,
+            "upper": 1505.5,
+            "votes": 858,
+            "rank": 32,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          },
+          "non_english": {
+            "rating": 1496.2,
+            "lower": 1486.2,
+            "upper": 1506.3,
+            "votes": 3893,
+            "rank": 5,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Fable 5.2 (Max)"
+          }
+        },
+        "vision": {
+          "overall": {
+            "rating": 1302.1,
+            "lower": 1287.1,
+            "upper": 1317.1,
+            "votes": 1776,
+            "rank": 2,
+            "publishDate": "2026-11-25",
+            "variant": "Claude Fable 5.2 (Max)"
+          }
+        },
+        "webdev": {
+          "overall": {
+            "rating": 1817.2,
+            "lower": 1803.8,
+            "upper": 1830.6,
+            "votes": 2856,
+            "rank": 1,
+            "publishDate": "2026-12-08",
+            "variant": "Claude Fable 5.2 (xHigh)"
+          }
+        }
+      }
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "tagline": "For long-running agentic coding and knowledge work.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "imageInput": true,
+        "knowledgeCutoff": "2026-06",
+        "source": "spec-anthropic"
+      },
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cachedInput": 0.2,
+        "source": "price-anthropic"
+      },
+      "aa": {
+        "variant": "Max, default fallback",
+        "index": 59,
+        "costPerTask": 10.04,
+        "minutesPerTask": 24.4
+      },
+      "arena": {
+        "text": "Claude Opus 5.5 (High)",
+        "vision": "Claude Opus 5.5 (High)",
+        "webdev": "Claude Opus 5.5 (Max)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1507,
+            "lower": 1501.4,
+            "upper": 1512.7,
+            "votes": 18959,
+            "rank": 5,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          },
+          "coding": {
+            "rating": 1547.1,
+            "lower": 1536.8,
+            "upper": 1557.3,
+            "votes": 4152,
+            "rank": 9,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          },
+          "creative_writing": {
+            "rating": 1517.9,
+            "lower": 1507.4,
+            "upper": 1528.4,
+            "votes": 4561,
+            "rank": 3,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          },
+          "expert": {
+            "rating": 1548.7,
+            "lower": 1533.6,
+            "upper": 1563.8,
+            "votes": 1782,
+            "rank": 4,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          },
+          "hard_prompts": {
+            "rating": 1530.4,
+            "lower": 1523.6,
+            "upper": 1537.2,
+            "votes": 11906,
+            "rank": 5,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          },
+          "instruction_following": {
+            "rating": 1516.6,
+            "lower": 1508,
+            "upper": 1525.2,
+            "votes": 6613,
+            "rank": 4,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          },
+          "longer_query": {
+            "rating": 1520.9,
+            "lower": 1512.8,
+            "upper": 1529,
+            "votes": 8252,
+            "rank": 6,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          },
+          "math": {
+            "rating": 1518.5,
+            "lower": 1498.7,
+            "upper": 1538.2,
+            "votes": 936,
+            "rank": 6,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          },
+          "multi_turn": {
+            "rating": 1502.6,
+            "lower": 1490,
+            "upper": 1515.2,
+            "votes": 2627,
+            "rank": 11,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          },
+          "non_english": {
+            "rating": 1495.6,
+            "lower": 1489,
+            "upper": 1502.3,
+            "votes": 12075,
+            "rank": 6,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Opus 5.5 (High)"
+          }
+        },
+        "vision": {
+          "overall": {
+            "rating": 1292.2,
+            "lower": 1283.3,
+            "upper": 1301.1,
+            "votes": 6457,
+            "rank": 11,
+            "publishDate": "2026-11-25",
+            "variant": "Claude Opus 5.5 (High)"
+          }
+        },
+        "webdev": {
+          "overall": {
+            "rating": 1817,
+            "lower": 1807,
+            "upper": 1827,
+            "votes": 5914,
+            "rank": 2,
+            "publishDate": "2026-12-08",
+            "variant": "Claude Opus 5.5 (Max)"
+          }
+        }
+      }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "provider": "anthropic",
+      "tagline": "Anthropic's balance of speed and intelligence.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "imageInput": true,
+        "knowledgeCutoff": "2026-06",
+        "source": "spec-anthropic"
+      },
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cachedInput": 0.1,
+        "source": "price-anthropic"
+      },
+      "aa": {
+        "variant": "Max, default fallback",
+        "index": 55,
+        "costPerTask": 10.02,
+        "minutesPerTask": 33.8
+      },
+      "arena": {
+        "text": "Claude Sonnet 5.5 (xHigh)",
+        "vision": "Claude Sonnet 5.5 (xHigh)",
+        "webdev": "Claude Sonnet 5.5 (xHigh)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1473,
+            "lower": 1467.3,
+            "upper": 1478.6,
+            "votes": 17616,
+            "rank": 49,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          },
+          "coding": {
+            "rating": 1516,
+            "lower": 1505.7,
+            "upper": 1526.3,
+            "votes": 3993,
+            "rank": 50,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          },
+          "creative_writing": {
+            "rating": 1461.3,
+            "lower": 1450.6,
+            "upper": 1472,
+            "votes": 4128,
+            "rank": 32,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          },
+          "expert": {
+            "rating": 1512.8,
+            "lower": 1497.5,
+            "upper": 1528.1,
+            "votes": 1606,
+            "rank": 32,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          },
+          "hard_prompts": {
+            "rating": 1496.1,
+            "lower": 1489.3,
+            "upper": 1502.9,
+            "votes": 11014,
+            "rank": 47,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          },
+          "instruction_following": {
+            "rating": 1476.9,
+            "lower": 1468.3,
+            "upper": 1485.6,
+            "votes": 6018,
+            "rank": 30,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          },
+          "longer_query": {
+            "rating": 1486.5,
+            "lower": 1478.4,
+            "upper": 1494.6,
+            "votes": 7609,
+            "rank": 36,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          },
+          "math": {
+            "rating": 1498,
+            "lower": 1476.8,
+            "upper": 1519.2,
+            "votes": 810,
+            "rank": 26,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          },
+          "multi_turn": {
+            "rating": 1470,
+            "lower": 1457.6,
+            "upper": 1482.4,
+            "votes": 2641,
+            "rank": 67,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          },
+          "non_english": {
+            "rating": 1456.8,
+            "lower": 1450.1,
+            "upper": 1463.6,
+            "votes": 11258,
+            "rank": 54,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          }
+        },
+        "vision": {
+          "overall": {
+            "rating": 1263.5,
+            "lower": 1254.4,
+            "upper": 1272.6,
+            "votes": 5903,
+            "rank": 44,
+            "publishDate": "2026-11-25",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          }
+        },
+        "webdev": {
+          "overall": {
+            "rating": 1772,
+            "lower": 1763.4,
+            "upper": 1780.6,
+            "votes": 7945,
+            "rank": 3,
+            "publishDate": "2026-12-08",
+            "variant": "Claude Sonnet 5.5 (xHigh)"
+          }
+        }
+      }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "provider": "anthropic",
+      "tagline": "For high-volume, latency-sensitive work such as classification and routing.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "imageInput": true,
+        "knowledgeCutoff": "2026-06",
+        "source": "spec-anthropic"
+      },
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5,
+        "cachedInput": 0.01,
+        "source": "price-anthropic",
+        "longPrompt": {
+          "thresholdTokens": 100000,
+          "input": 0.5,
+          "output": 2.5,
+          "note": "Prompts over 100,000 tokens are billed at $0.50 input / $2.50 output per million tokens."
+        }
+      },
+      "aa": {
+        "variant": "Max",
+        "index": 37,
+        "costPerTask": 0.41,
+        "minutesPerTask": 14.6
+      },
+      "arena": {
+        "text": "Claude Haiku 5.5 (High)",
+        "vision": null,
+        "webdev": "Claude Haiku 5.5 (High)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1421.1,
+            "lower": 1415.4,
+            "upper": 1426.8,
+            "votes": 18415,
+            "rank": 139,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          },
+          "coding": {
+            "rating": 1487.7,
+            "lower": 1477.7,
+            "upper": 1497.7,
+            "votes": 4369,
+            "rank": 108,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          },
+          "creative_writing": {
+            "rating": 1359.5,
+            "lower": 1348.8,
+            "upper": 1370.1,
+            "votes": 4250,
+            "rank": 178,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          },
+          "expert": {
+            "rating": 1461.8,
+            "lower": 1447,
+            "upper": 1476.6,
+            "votes": 1738,
+            "rank": 112,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          },
+          "hard_prompts": {
+            "rating": 1446.5,
+            "lower": 1439.7,
+            "upper": 1453.3,
+            "votes": 11759,
+            "rank": 127,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          },
+          "instruction_following": {
+            "rating": 1422.2,
+            "lower": 1413.7,
+            "upper": 1430.7,
+            "votes": 6589,
+            "rank": 118,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          },
+          "longer_query": {
+            "rating": 1416,
+            "lower": 1408,
+            "upper": 1424.1,
+            "votes": 8337,
+            "rank": 159,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          },
+          "math": {
+            "rating": 1449.7,
+            "lower": 1429.9,
+            "upper": 1469.4,
+            "votes": 920,
+            "rank": 85,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          },
+          "multi_turn": {
+            "rating": 1412.5,
+            "lower": 1400.2,
+            "upper": 1424.9,
+            "votes": 2855,
+            "rank": 158,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          },
+          "non_english": {
+            "rating": 1406.2,
+            "lower": 1399.4,
+            "upper": 1413.1,
+            "votes": 11675,
+            "rank": 137,
+            "publishDate": "2026-11-22",
+            "variant": "Claude Haiku 5.5 (High)"
+          }
+        },
+        "vision": null,
+        "webdev": {
+          "overall": {
+            "rating": 1593.2,
+            "lower": 1586,
+            "upper": 1600.4,
+            "votes": 10429,
+            "rank": 46,
+            "publishDate": "2026-12-08",
+            "variant": "Claude Haiku 5.5 (High)"
+          }
+        }
+      }
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "provider": "openai",
+      "tagline": "OpenAI's most capable model for complex reasoning and coding.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "imageInput": true,
+        "knowledgeCutoff": "2026-05",
+        "source": "spec-openai"
+      },
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cachedInput": 0.4,
+        "source": "price-openai",
+        "note": "Standard processing for context under 272K tokens; longer contexts are priced differently and are not modelled here."
+      },
+      "aa": {
+        "variant": "Max",
+        "index": 62,
+        "costPerTask": 4,
+        "minutesPerTask": 16.9
+      },
+      "arena": {
+        "text": "GPT-6.2 Astra (Max)",
+        "vision": null,
+        "webdev": "GPT-6.2 Astra (Max)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1466.7,
+            "lower": 1458,
+            "upper": 1475.3,
+            "votes": 5268,
+            "rank": 57,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          },
+          "coding": {
+            "rating": 1516.3,
+            "lower": 1498.8,
+            "upper": 1533.8,
+            "votes": 1173,
+            "rank": 48,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          },
+          "creative_writing": {
+            "rating": 1471,
+            "lower": 1451.1,
+            "upper": 1490.9,
+            "votes": 963,
+            "rank": 22,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          },
+          "expert": {
+            "rating": 1486.4,
+            "lower": 1453.9,
+            "upper": 1518.9,
+            "votes": 302,
+            "rank": 73,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          },
+          "hard_prompts": {
+            "rating": 1478.3,
+            "lower": 1467.3,
+            "upper": 1489.2,
+            "votes": 3184,
+            "rank": 74,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          },
+          "instruction_following": {
+            "rating": 1453.4,
+            "lower": 1439.2,
+            "upper": 1467.5,
+            "votes": 1767,
+            "rank": 68,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          },
+          "longer_query": {
+            "rating": 1476.8,
+            "lower": 1463.6,
+            "upper": 1489.9,
+            "votes": 2207,
+            "rank": 58,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          },
+          "math": {
+            "rating": 1503.6,
+            "lower": 1466.8,
+            "upper": 1540.3,
+            "votes": 230,
+            "rank": 14,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          },
+          "multi_turn": {
+            "rating": 1464.8,
+            "lower": 1442,
+            "upper": 1487.6,
+            "votes": 712,
+            "rank": 80,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          },
+          "non_english": {
+            "rating": 1453.7,
+            "lower": 1443.2,
+            "upper": 1464.2,
+            "votes": 3476,
+            "rank": 59,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Astra (Max)"
+          }
+        },
+        "vision": null,
+        "webdev": {
+          "overall": {
+            "rating": 1769.3,
+            "lower": 1757.6,
+            "upper": 1781.1,
+            "votes": 3447,
+            "rank": 4,
+            "publishDate": "2026-12-08",
+            "variant": "GPT-6.2 Astra (Max)"
+          }
+        }
+      }
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "tagline": "OpenAI's everyday model, from coding to agents at scale.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "imageInput": true,
+        "knowledgeCutoff": "2026-06",
+        "source": "spec-openai"
+      },
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cachedInput": 0.1,
+        "source": "price-openai",
+        "note": "Standard processing for context under 272K tokens; longer contexts are priced differently and are not modelled here."
+      },
+      "aa": {
+        "variant": "Max",
+        "index": 57,
+        "costPerTask": 1.01,
+        "minutesPerTask": 11.5
+      },
+      "arena": {
+        "text": "GPT-6.2 Sol (Max)",
+        "vision": null,
+        "webdev": "GPT-6.2 Sol (Max)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1463.7,
+            "lower": 1455.2,
+            "upper": 1472.2,
+            "votes": 5526,
+            "rank": 64,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          },
+          "coding": {
+            "rating": 1513.9,
+            "lower": 1497.3,
+            "upper": 1530.6,
+            "votes": 1298,
+            "rank": 56,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          },
+          "creative_writing": {
+            "rating": 1435.8,
+            "lower": 1416.9,
+            "upper": 1454.8,
+            "votes": 1117,
+            "rank": 72,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          },
+          "expert": {
+            "rating": 1489.2,
+            "lower": 1458.3,
+            "upper": 1520.1,
+            "votes": 355,
+            "rank": 69,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          },
+          "hard_prompts": {
+            "rating": 1478.8,
+            "lower": 1468.1,
+            "upper": 1489.5,
+            "votes": 3419,
+            "rank": 73,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          },
+          "instruction_following": {
+            "rating": 1461.1,
+            "lower": 1447.3,
+            "upper": 1474.9,
+            "votes": 1926,
+            "rank": 57,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          },
+          "longer_query": {
+            "rating": 1466.4,
+            "lower": 1453.7,
+            "upper": 1479.2,
+            "votes": 2386,
+            "rank": 73,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          },
+          "math": {
+            "rating": 1482.6,
+            "lower": 1446.1,
+            "upper": 1519,
+            "votes": 244,
+            "rank": 38,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          },
+          "multi_turn": {
+            "rating": 1469.4,
+            "lower": 1447.9,
+            "upper": 1491,
+            "votes": 782,
+            "rank": 70,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          },
+          "non_english": {
+            "rating": 1450.7,
+            "lower": 1440.4,
+            "upper": 1461,
+            "votes": 3684,
+            "rank": 63,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6.2 Sol (Max)"
+          }
+        },
+        "vision": null,
+        "webdev": {
+          "overall": {
+            "rating": 1752.9,
+            "lower": 1741.2,
+            "upper": 1764.5,
+            "votes": 3481,
+            "rank": 8,
+            "publishDate": "2026-12-08",
+            "variant": "GPT-6.2 Sol (Max)"
+          }
+        }
+      }
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "provider": "openai",
+      "tagline": "OpenAI's most efficient model for high-volume, focused tasks.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "imageInput": true,
+        "knowledgeCutoff": "2026-05",
+        "source": "spec-openai"
+      },
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5,
+        "cachedInput": 0.01,
+        "source": "price-openai",
+        "note": "Standard processing for context under 272K tokens; longer contexts are priced differently and are not modelled here."
+      },
+      "aa": {
+        "variant": "Max",
+        "index": 28,
+        "costPerTask": 0.15,
+        "minutesPerTask": 8.2
+      },
+      "arena": {
+        "text": "GPT-6 Luna (Max)",
+        "vision": "GPT-6 Luna (Max)",
+        "webdev": "GPT-6 Luna (Max)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1443,
+            "lower": 1439,
+            "upper": 1447,
+            "votes": 120692,
+            "rank": 99,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          },
+          "coding": {
+            "rating": 1504,
+            "lower": 1498.3,
+            "upper": 1509.7,
+            "votes": 27621,
+            "rank": 79,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          },
+          "creative_writing": {
+            "rating": 1409.1,
+            "lower": 1403,
+            "upper": 1415.2,
+            "votes": 27215,
+            "rank": 101,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          },
+          "expert": {
+            "rating": 1485.9,
+            "lower": 1478.7,
+            "upper": 1493,
+            "votes": 11644,
+            "rank": 74,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          },
+          "hard_prompts": {
+            "rating": 1465.1,
+            "lower": 1460.4,
+            "upper": 1469.7,
+            "votes": 75066,
+            "rank": 95,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          },
+          "instruction_following": {
+            "rating": 1437.2,
+            "lower": 1431.9,
+            "upper": 1442.5,
+            "votes": 41017,
+            "rank": 90,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          },
+          "longer_query": {
+            "rating": 1450,
+            "lower": 1444.7,
+            "upper": 1455.2,
+            "votes": 51987,
+            "rank": 98,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          },
+          "math": {
+            "rating": 1449.6,
+            "lower": 1440.7,
+            "upper": 1458.6,
+            "votes": 6358,
+            "rank": 86,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          },
+          "multi_turn": {
+            "rating": 1445,
+            "lower": 1438.6,
+            "upper": 1451.4,
+            "votes": 17819,
+            "rank": 110,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          },
+          "non_english": {
+            "rating": 1432.1,
+            "lower": 1427.5,
+            "upper": 1436.8,
+            "votes": 75649,
+            "rank": 97,
+            "publishDate": "2026-11-22",
+            "variant": "GPT-6 Luna (Max)"
+          }
+        },
+        "vision": {
+          "overall": {
+            "rating": 1235.4,
+            "lower": 1227.3,
+            "upper": 1243.5,
+            "votes": 8456,
+            "rank": 70,
+            "publishDate": "2026-11-25",
+            "variant": "GPT-6 Luna (Max)"
+          }
+        },
+        "webdev": {
+          "overall": {
+            "rating": 1578,
+            "lower": 1572.4,
+            "upper": 1583.7,
+            "votes": 34170,
+            "rank": 54,
+            "publishDate": "2026-12-08",
+            "variant": "GPT-6 Luna (Max)"
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "provider": "google",
+      "tagline": "Google's most capable reasoning model.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": 1000000,
+        "maxOutputTokens": null,
+        "imageInput": true,
+        "knowledgeCutoff": null,
+        "source": "spec-google",
+        "note": "Context window as listed by Artificial Analysis; image input is documented as a Gemini API capability, not confirmed on a per-model page."
+      },
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cachedInput": 0.2,
+        "source": "price-google",
+        "note": "Output price includes thinking tokens. Not available on the free tier."
+      },
+      "aa": {
+        "variant": "High",
+        "index": 60,
+        "costPerTask": 7.76,
+        "minutesPerTask": 28.8
+      },
+      "arena": {
+        "text": "Gemini 4 Carbon (High)",
+        "vision": null,
+        "webdev": "Gemini 4 Carbon (High)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1526.5,
+            "lower": 1516.9,
+            "upper": 1536.2,
+            "votes": 4255,
+            "rank": 1,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Carbon (High)"
+          },
+          "coding": {
+            "rating": 1567.4,
+            "lower": 1548.4,
+            "upper": 1586.4,
+            "votes": 1059,
+            "rank": 1,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Carbon (High)"
+          },
+          "creative_writing": {
+            "rating": 1517.5,
+            "lower": 1497.4,
+            "upper": 1537.7,
+            "votes": 1006,
+            "rank": 4,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Carbon (High)"
+          },
+          "expert": {
+            "rating": 1565.7,
+            "lower": 1536.1,
+            "upper": 1595.3,
+            "votes": 400,
+            "rank": 1,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Carbon (High)"
+          },
+          "hard_prompts": {
+            "rating": 1546.5,
+            "lower": 1534.4,
+            "upper": 1558.7,
+            "votes": 2658,
+            "rank": 1,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Carbon (High)"
+          },
+          "instruction_following": {
+            "rating": 1525,
+            "lower": 1508.5,
+            "upper": 1541.4,
+            "votes": 1415,
+            "rank": 2,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Carbon (High)"
+          },
+          "longer_query": {
+            "rating": 1537.9,
+            "lower": 1523.1,
+            "upper": 1552.6,
+            "votes": 1852,
+            "rank": 2,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Carbon (High)"
+          },
+          "multi_turn": {
+            "rating": 1562.7,
+            "lower": 1537.3,
+            "upper": 1588.1,
+            "votes": 602,
+            "rank": 1,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Carbon (High)"
+          },
+          "non_english": {
+            "rating": 1518.1,
+            "lower": 1506.2,
+            "upper": 1529.9,
+            "votes": 2764,
+            "rank": 1,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Carbon (High)"
+          }
+        },
+        "vision": null,
+        "webdev": {
+          "overall": {
+            "rating": 1758.1,
+            "lower": 1747.3,
+            "upper": 1768.9,
+            "votes": 4255,
+            "rank": 7,
+            "publishDate": "2026-12-08",
+            "variant": "Gemini 4 Carbon (High)"
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": "google",
+      "tagline": "Google's fast, efficient model for everyday coding and agents.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": 1000000,
+        "maxOutputTokens": 1000000,
+        "imageInput": true,
+        "knowledgeCutoff": null,
+        "source": "price-google",
+        "note": "1M-token context and long-decode output as described on the pricing page; image input is documented as a Gemini API capability, not confirmed on a per-model page."
+      },
+      "pricing": {
+        "input": 1.5,
+        "output": 7.5,
+        "cachedInput": 0.075,
+        "source": "price-google",
+        "note": "Output price includes thinking tokens."
+      },
+      "aa": {
+        "variant": "Xhigh",
+        "index": 54,
+        "costPerTask": 3.16,
+        "minutesPerTask": 13.8
+      },
+      "arena": {
+        "text": "Gemini 4 Hydrogen (High)",
+        "vision": null,
+        "webdev": "Gemini 4 Hydrogen (xHigh)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1490.1,
+            "lower": 1481.2,
+            "upper": 1499.1,
+            "votes": 4737,
+            "rank": 17,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          },
+          "coding": {
+            "rating": 1514.1,
+            "lower": 1495.9,
+            "upper": 1532.4,
+            "votes": 1075,
+            "rank": 53,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          },
+          "creative_writing": {
+            "rating": 1491.9,
+            "lower": 1472.1,
+            "upper": 1511.7,
+            "votes": 1025,
+            "rank": 8,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          },
+          "expert": {
+            "rating": 1537.6,
+            "lower": 1508.1,
+            "upper": 1567,
+            "votes": 423,
+            "rank": 7,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          },
+          "hard_prompts": {
+            "rating": 1511.7,
+            "lower": 1500.4,
+            "upper": 1522.9,
+            "votes": 3006,
+            "rank": 20,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          },
+          "instruction_following": {
+            "rating": 1498,
+            "lower": 1482.9,
+            "upper": 1513,
+            "votes": 1689,
+            "rank": 12,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          },
+          "longer_query": {
+            "rating": 1510.9,
+            "lower": 1497.2,
+            "upper": 1524.6,
+            "votes": 2067,
+            "rank": 12,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          },
+          "math": {
+            "rating": 1506.7,
+            "lower": 1469.2,
+            "upper": 1544.3,
+            "votes": 246,
+            "rank": 12,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          },
+          "multi_turn": {
+            "rating": 1481.1,
+            "lower": 1459.5,
+            "upper": 1502.7,
+            "votes": 765,
+            "rank": 40,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          },
+          "non_english": {
+            "rating": 1479.9,
+            "lower": 1468.9,
+            "upper": 1490.8,
+            "votes": 3108,
+            "rank": 18,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 4 Hydrogen (High)"
+          }
+        },
+        "vision": null,
+        "webdev": {
+          "overall": {
+            "rating": 1700.3,
+            "lower": 1689.4,
+            "upper": 1711.2,
+            "votes": 3611,
+            "rank": 14,
+            "publishDate": "2026-12-08",
+            "variant": "Gemini 4 Hydrogen (xHigh)"
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "provider": "google",
+      "tagline": "Google's previous-generation Flash model for agents and enterprise workflows.",
+      "openWeights": false,
+      "spec": {
+        "contextTokens": null,
+        "maxOutputTokens": null,
+        "imageInput": true,
+        "knowledgeCutoff": null,
+        "source": "spec-google",
+        "note": "Context window not confirmed on the pages reviewed. Image input is documented as a Gemini API capability."
+      },
+      "pricing": {
+        "input": 0.75,
+        "output": 3.75,
+        "cachedInput": 0.075,
+        "source": "price-google",
+        "note": "Promotional price through 31 Dec 2026.",
+        "scheduled": {
+          "from": "2027-01-01",
+          "input": 1.5,
+          "output": 7.5,
+          "cachedInput": 0.15
+        }
+      },
+      "aa": null,
+      "arena": {
+        "text": "Gemini 3.8 Flash (High)",
+        "vision": "Gemini 3.8 Flash (High)",
+        "webdev": "Gemini 3.8 Flash (High)"
+      },
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1498,
+            "lower": 1494,
+            "upper": 1502,
+            "votes": 76031,
+            "rank": 11,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          },
+          "coding": {
+            "rating": 1529.9,
+            "lower": 1524,
+            "upper": 1535.8,
+            "votes": 19012,
+            "rank": 25,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          },
+          "creative_writing": {
+            "rating": 1489.7,
+            "lower": 1483.3,
+            "upper": 1496.2,
+            "votes": 17288,
+            "rank": 10,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          },
+          "expert": {
+            "rating": 1526.9,
+            "lower": 1519,
+            "upper": 1534.7,
+            "votes": 8046,
+            "rank": 20,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          },
+          "hard_prompts": {
+            "rating": 1518.4,
+            "lower": 1513.7,
+            "upper": 1523.2,
+            "votes": 49069,
+            "rank": 12,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          },
+          "instruction_following": {
+            "rating": 1493,
+            "lower": 1487.5,
+            "upper": 1498.4,
+            "votes": 27665,
+            "rank": 16,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          },
+          "longer_query": {
+            "rating": 1511.5,
+            "lower": 1506.2,
+            "upper": 1516.8,
+            "votes": 34707,
+            "rank": 10,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          },
+          "math": {
+            "rating": 1518.2,
+            "lower": 1507.5,
+            "upper": 1528.8,
+            "votes": 3832,
+            "rank": 7,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          },
+          "multi_turn": {
+            "rating": 1502.5,
+            "lower": 1495.6,
+            "upper": 1509.4,
+            "votes": 11478,
+            "rank": 12,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          },
+          "non_english": {
+            "rating": 1488.6,
+            "lower": 1483.9,
+            "upper": 1493.3,
+            "votes": 47444,
+            "rank": 10,
+            "publishDate": "2026-11-22",
+            "variant": "Gemini 3.8 Flash (High)"
+          }
+        },
+        "vision": {
+          "overall": {
+            "rating": 1291.8,
+            "lower": 1284.5,
+            "upper": 1299.2,
+            "votes": 10812,
+            "rank": 12,
+            "publishDate": "2026-11-25",
+            "variant": "Gemini 3.8 Flash (High)"
+          }
+        },
+        "webdev": {
+          "overall": {
+            "rating": 1584.3,
+            "lower": 1578.2,
+            "upper": 1590.5,
+            "votes": 16467,
+            "rank": 49,
+            "publishDate": "2026-12-08",
+            "variant": "Gemini 3.8 Flash (High)"
+          }
+        }
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "deepseek",
+      "tagline": "Open-weights (MIT) model with low list prices and peak/off-peak billing.",
+      "openWeights": true,
+      "spec": {
+        "contextTokens": 1000000,
+        "maxOutputTokens": 384000,
+        "imageInput": true,
+        "knowledgeCutoff": null,
+        "source": "price-deepseek"
+      },
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cachedInput": 0.006,
+        "source": "price-deepseek",
+        "note": "Peak rate shown (01:00–04:00 and 06:00–10:00 UTC, Mon–Fri). Off-peak is half price.",
+        "offPeak": {
+          "input": 0.15,
+          "output": 0.6,
+          "cachedInput": 0.003
+        }
+      },
+      "aa": {
+        "variant": "1017 snapshot, Max",
+        "index": 32,
+        "costPerTask": 0.6,
+        "minutesPerTask": 10.5
+      },
+      "arena": {
+        "text": "DeepSeek-V4.1-Flash-20260910 (Max)",
+        "vision": "DeepSeek-V4.1-Flash-20260910 (Max)",
+        "webdev": "DeepSeek-V4.1-Flash-20261017 (Max)"
+      },
+      "caveats": [
+        "Arena text and vision ratings were measured on the 2026-09-10 snapshot; the API now serves the 2026-10-17 snapshot."
+      ],
+      "arenaScores": {
+        "text": {
+          "overall": {
+            "rating": 1474.4,
+            "lower": 1468.2,
+            "upper": 1480.5,
+            "votes": 13471,
+            "rank": 43,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          },
+          "coding": {
+            "rating": 1525,
+            "lower": 1514.9,
+            "upper": 1535.1,
+            "votes": 3693,
+            "rank": 32,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          },
+          "creative_writing": {
+            "rating": 1440.5,
+            "lower": 1428.5,
+            "upper": 1452.6,
+            "votes": 2774,
+            "rank": 65,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          },
+          "expert": {
+            "rating": 1517.1,
+            "lower": 1501.4,
+            "upper": 1532.9,
+            "votes": 1422,
+            "rank": 26,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          },
+          "hard_prompts": {
+            "rating": 1497.9,
+            "lower": 1490.7,
+            "upper": 1505.1,
+            "votes": 8628,
+            "rank": 42,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          },
+          "instruction_following": {
+            "rating": 1475.1,
+            "lower": 1465.9,
+            "upper": 1484.2,
+            "votes": 4704,
+            "rank": 32,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          },
+          "longer_query": {
+            "rating": 1481,
+            "lower": 1472.5,
+            "upper": 1489.6,
+            "votes": 5792,
+            "rank": 49,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          },
+          "math": {
+            "rating": 1494.8,
+            "lower": 1472.9,
+            "upper": 1516.7,
+            "votes": 687,
+            "rank": 27,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          },
+          "multi_turn": {
+            "rating": 1469.6,
+            "lower": 1456,
+            "upper": 1483.3,
+            "votes": 1972,
+            "rank": 69,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          },
+          "non_english": {
+            "rating": 1459.9,
+            "lower": 1452.7,
+            "upper": 1467.1,
+            "votes": 8516,
+            "rank": 50,
+            "publishDate": "2026-11-22",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          }
+        },
+        "vision": {
+          "overall": {
+            "rating": 1262.1,
+            "lower": 1252,
+            "upper": 1272.3,
+            "votes": 4195,
+            "rank": 45,
+            "publishDate": "2026-11-25",
+            "variant": "DeepSeek-V4.1-Flash-20260910 (Max)"
+          }
+        },
+        "webdev": {
+          "overall": {
+            "rating": 1658.7,
+            "lower": 1652.8,
+            "upper": 1664.6,
+            "votes": 22094,
+            "rank": 24,
+            "publishDate": "2026-12-08",
+            "variant": "DeepSeek-V4.1-Flash-20261017 (Max)"
+          }
+        }
+      }
+    }
+  ]
+}

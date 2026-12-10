@@ -1,0 +1,213 @@
+{
+  "snapshot": {
+    "accessed": "2026-12-09",
+    "note": "Static snapshot. Prices and scores were read by hand from the official pages listed below on the access date, except Arena ratings, which are imported by scripts/import-arena.mjs from the public CC-BY-4.0 dataset."
+  },
+  "sources": {
+    "price-anthropic": {
+      "name": "Anthropic — Claude API pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "kind": "official-pricing",
+      "accessed": "2026-12-09"
+    },
+    "spec-anthropic": {
+      "name": "Anthropic — Models overview",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "kind": "official-spec",
+      "accessed": "2026-12-09"
+    },
+    "price-openai": {
+      "name": "OpenAI — API pricing",
+      "url": "https://openai.com/api/pricing/",
+      "kind": "official-pricing",
+      "accessed": "2026-12-09"
+    },
+    "spec-openai": {
+      "name": "OpenAI — Models",
+      "url": "https://developers.openai.com/api/docs/models",
+      "kind": "official-spec",
+      "accessed": "2026-12-09"
+    },
+    "price-google": {
+      "name": "Google — Gemini Developer API pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "kind": "official-pricing",
+      "accessed": "2026-12-09"
+    },
+    "spec-google": {
+      "name": "Google — Gemini API models",
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "kind": "official-spec",
+      "accessed": "2026-12-09"
+    },
+    "price-deepseek": {
+      "name": "DeepSeek — Models & Pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "kind": "official-pricing",
+      "accessed": "2026-12-09"
+    },
+    "weights-deepseek": {
+      "name": "Hugging Face — deepseek-ai/DeepSeek-V4.1-Flash (MIT licence)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "kind": "official-spec",
+      "accessed": "2026-12-09"
+    },
+    "aa-index": {
+      "name": "Artificial Analysis — LLM Leaderboard (Intelligence Index v5.0.2)",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "kind": "independent-benchmark",
+      "accessed": "2026-12-09",
+      "terms": "Free data requires attribution to https://artificialanalysis.ai/. Values transcribed by hand from the public leaderboard; no scraping or API key used."
+    },
+    "arena": {
+      "name": "LMArena — Arena leaderboard dataset (style control)",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "methodology": "https://arena.ai/blog/style-control/",
+      "kind": "human-preference",
+      "accessed": "2026-12-09",
+      "terms": "CC-BY-4.0. Imported through the Hugging Face datasets-server API."
+    }
+  },
+  "providers": {
+    "anthropic": { "name": "Anthropic" },
+    "openai": { "name": "OpenAI" },
+    "google": { "name": "Google" },
+    "deepseek": { "name": "DeepSeek" }
+  },
+  "models": [
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "tagline": "Anthropic's most capable model, for demanding reasoning and long agentic work.",
+      "openWeights": false,
+      "spec": { "contextTokens": 1000000, "maxOutputTokens": 128000, "imageInput": true, "knowledgeCutoff": "2026-06", "source": "spec-anthropic" },
+      "pricing": { "input": 8, "output": 40, "cachedInput": 0.2, "source": "price-anthropic" },
+      "aa": { "variant": "Max, default fallback", "index": 65, "costPerTask": 26.54, "minutesPerTask": 41.2 },
+      "arena": { "text": "Claude Fable 5.2 (Max)", "vision": "Claude Fable 5.2 (Max)", "webdev": "Claude Fable 5.2 (xHigh)" }
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "tagline": "For long-running agentic coding and knowledge work.",
+      "openWeights": false,
+      "spec": { "contextTokens": 1000000, "maxOutputTokens": 128000, "imageInput": true, "knowledgeCutoff": "2026-06", "source": "spec-anthropic" },
+      "pricing": { "input": 4, "output": 20, "cachedInput": 0.2, "source": "price-anthropic" },
+      "aa": { "variant": "Max, default fallback", "index": 59, "costPerTask": 10.04, "minutesPerTask": 24.4 },
+      "arena": { "text": "Claude Opus 5.5 (High)", "vision": "Claude Opus 5.5 (High)", "webdev": "Claude Opus 5.5 (Max)" }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "provider": "anthropic",
+      "tagline": "Anthropic's balance of speed and intelligence.",
+      "openWeights": false,
+      "spec": { "contextTokens": 1000000, "maxOutputTokens": 128000, "imageInput": true, "knowledgeCutoff": "2026-06", "source": "spec-anthropic" },
+      "pricing": { "input": 2, "output": 10, "cachedInput": 0.1, "source": "price-anthropic" },
+      "aa": { "variant": "Max, default fallback", "index": 55, "costPerTask": 10.02, "minutesPerTask": 33.8 },
+      "arena": { "text": "Claude Sonnet 5.5 (xHigh)", "vision": "Claude Sonnet 5.5 (xHigh)", "webdev": "Claude Sonnet 5.5 (xHigh)" }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "provider": "anthropic",
+      "tagline": "For high-volume, latency-sensitive work such as classification and routing.",
+      "openWeights": false,
+      "spec": { "contextTokens": 1000000, "maxOutputTokens": 128000, "imageInput": true, "knowledgeCutoff": "2026-06", "source": "spec-anthropic" },
+      "pricing": {
+        "input": 0.1, "output": 0.5, "cachedInput": 0.01, "source": "price-anthropic",
+        "longPrompt": { "thresholdTokens": 100000, "input": 0.5, "output": 2.5, "note": "Prompts over 100,000 tokens are billed at $0.50 input / $2.50 output per million tokens." }
+      },
+      "aa": { "variant": "Max", "index": 37, "costPerTask": 0.41, "minutesPerTask": 14.6 },
+      "arena": { "text": "Claude Haiku 5.5 (High)", "vision": null, "webdev": "Claude Haiku 5.5 (High)" }
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "provider": "openai",
+      "tagline": "OpenAI's most capable model for complex reasoning and coding.",
+      "openWeights": false,
+      "spec": { "contextTokens": 1050000, "maxOutputTokens": 128000, "imageInput": true, "knowledgeCutoff": "2026-05", "source": "spec-openai" },
+      "pricing": { "input": 8, "output": 40, "cachedInput": 0.4, "source": "price-openai", "note": "Standard processing for context under 272K tokens; longer contexts are priced differently and are not modelled here." },
+      "aa": { "variant": "Max", "index": 62, "costPerTask": 4.0, "minutesPerTask": 16.9 },
+      "arena": { "text": "GPT-6.2 Astra (Max)", "vision": null, "webdev": "GPT-6.2 Astra (Max)" }
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "tagline": "OpenAI's everyday model, from coding to agents at scale.",
+      "openWeights": false,
+      "spec": { "contextTokens": 1050000, "maxOutputTokens": 128000, "imageInput": true, "knowledgeCutoff": "2026-06", "source": "spec-openai" },
+      "pricing": { "input": 2, "output": 10, "cachedInput": 0.1, "source": "price-openai", "note": "Standard processing for context under 272K tokens; longer contexts are priced differently and are not modelled here." },
+      "aa": { "variant": "Max", "index": 57, "costPerTask": 1.01, "minutesPerTask": 11.5 },
+      "arena": { "text": "GPT-6.2 Sol (Max)", "vision": null, "webdev": "GPT-6.2 Sol (Max)" }
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "provider": "openai",
+      "tagline": "OpenAI's most efficient model for high-volume, focused tasks.",
+      "openWeights": false,
+      "spec": { "contextTokens": 1050000, "maxOutputTokens": 128000, "imageInput": true, "knowledgeCutoff": "2026-05", "source": "spec-openai" },
+      "pricing": { "input": 0.1, "output": 0.5, "cachedInput": 0.01, "source": "price-openai", "note": "Standard processing for context under 272K tokens; longer contexts are priced differently and are not modelled here." },
+      "aa": { "variant": "Max", "index": 28, "costPerTask": 0.15, "minutesPerTask": 8.2 },
+      "arena": { "text": "GPT-6 Luna (Max)", "vision": "GPT-6 Luna (Max)", "webdev": "GPT-6 Luna (Max)" }
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "provider": "google",
+      "tagline": "Google's most capable reasoning model.",
+      "openWeights": false,
+      "spec": { "contextTokens": 1000000, "maxOutputTokens": null, "imageInput": true, "knowledgeCutoff": null, "source": "spec-google", "note": "Context window as listed by Artificial Analysis; image input is documented as a Gemini API capability, not confirmed on a per-model page." },
+      "pricing": { "input": 4, "output": 20, "cachedInput": 0.2, "source": "price-google", "note": "Output price includes thinking tokens. Not available on the free tier." },
+      "aa": { "variant": "High", "index": 60, "costPerTask": 7.76, "minutesPerTask": 28.8 },
+      "arena": { "text": "Gemini 4 Carbon (High)", "vision": null, "webdev": "Gemini 4 Carbon (High)" }
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": "google",
+      "tagline": "Google's fast, efficient model for everyday coding and agents.",
+      "openWeights": false,
+      "spec": { "contextTokens": 1000000, "maxOutputTokens": 1000000, "imageInput": true, "knowledgeCutoff": null, "source": "price-google", "note": "1M-token context and long-decode output as described on the pricing page; image input is documented as a Gemini API capability, not confirmed on a per-model page." },
+      "pricing": { "input": 1.5, "output": 7.5, "cachedInput": 0.075, "source": "price-google", "note": "Output price includes thinking tokens." },
+      "aa": { "variant": "Xhigh", "index": 54, "costPerTask": 3.16, "minutesPerTask": 13.8 },
+      "arena": { "text": "Gemini 4 Hydrogen (High)", "vision": null, "webdev": "Gemini 4 Hydrogen (xHigh)" }
+    },
+    {
+      "id": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "provider": "google",
+      "tagline": "Google's previous-generation Flash model for agents and enterprise workflows.",
+      "openWeights": false,
+      "spec": { "contextTokens": null, "maxOutputTokens": null, "imageInput": true, "knowledgeCutoff": null, "source": "spec-google", "note": "Context window not confirmed on the pages reviewed. Image input is documented as a Gemini API capability." },
+      "pricing": {
+        "input": 0.75, "output": 3.75, "cachedInput": 0.075, "source": "price-google",
+        "note": "Promotional price through 31 Dec 2026.",
+        "scheduled": { "from": "2027-01-01", "input": 1.5, "output": 7.5, "cachedInput": 0.15 }
+      },
+      "aa": null,
+      "arena": { "text": "Gemini 3.8 Flash (High)", "vision": "Gemini 3.8 Flash (High)", "webdev": "Gemini 3.8 Flash (High)" }
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "deepseek",
+      "tagline": "Open-weights (MIT) model with low list prices and peak/off-peak billing.",
+      "openWeights": true,
+      "spec": { "contextTokens": 1000000, "maxOutputTokens": 384000, "imageInput": true, "knowledgeCutoff": null, "source": "price-deepseek" },
+      "pricing": {
+        "input": 0.3, "output": 1.2, "cachedInput": 0.006, "source": "price-deepseek",
+        "note": "Peak rate shown (01:00–04:00 and 06:00–10:00 UTC, Mon–Fri). Off-peak is half price.",
+        "offPeak": { "input": 0.15, "output": 0.6, "cachedInput": 0.003 }
+      },
+      "aa": { "variant": "1017 snapshot, Max", "index": 32, "costPerTask": 0.6, "minutesPerTask": 10.5 },
+      "arena": { "text": "DeepSeek-V4.1-Flash-20260910 (Max)", "vision": "DeepSeek-V4.1-Flash-20260910 (Max)", "webdev": "DeepSeek-V4.1-Flash-20261017 (Max)" },
+      "caveats": ["Arena text and vision ratings were measured on the 2026-09-10 snapshot; the API now serves the 2026-10-17 snapshot."]
+    }
+  ]
+}
