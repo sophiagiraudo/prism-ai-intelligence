@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { dataset, datasetErrors } from './data';
+import { Aurora, Ticker } from './components/Ambient';
 import { setGuide, useGuide } from './components/Guide';
 import { Icon, PrismMark, Wordmark } from './components/ui';
 import { shortDate } from './lib/format';
@@ -105,6 +106,8 @@ function App() {
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>
         {t('Skip to content', 'Ir al contenido')}
       </a>
+      <Aurora />
+      <Ticker />
       <header className={`topbar${scrolled ? ' scrolled' : ''}`}>
         <div className="wrap topbar-inner">
           <a className="brand" href={href('overview')} aria-label={t('PRISM home', 'Inicio de PRISM')}>
