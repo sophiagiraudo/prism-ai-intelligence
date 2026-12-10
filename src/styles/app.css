@@ -943,14 +943,13 @@ main:focus-visible {
   filter: blur(calc(var(--pm) * 0.06));
   animation: orb-swirl 9s linear infinite;
 }
-/* Facets and prism sit still over the turning liquid; a soft highlight and inner shade give it volume */
+/* The pyramid sits still over the turning liquid; a soft highlight and inner shade give the orb volume */
 .pm-facets {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  stroke-width: max(1px, calc(var(--pm) * 0.006));
 }
 .prism-mark::after {
   content: '';
