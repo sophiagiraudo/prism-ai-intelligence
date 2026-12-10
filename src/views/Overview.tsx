@@ -1,7 +1,9 @@
+import type { CSSProperties } from 'react';
 import { dataset, models } from '../data';
 import { Guide } from '../components/Guide';
 import { Intro, useIntro } from '../components/Intro';
 import { LiquidImage } from '../components/LiquidImage';
+import { CountUp, useReveal } from '../components/motion';
 import { Tiers } from '../components/Tiers';
 import { Icon, ModelName } from '../components/ui';
 import { arenaIntervals, tieGroups } from '../lib/analysis';
@@ -22,6 +24,7 @@ export function Overview() {
   const intro = useIntro();
   const set = useParamSetter('overview');
   const task = taskById(params.get('task'));
+  useReveal([task.id]);
   const primary = getMeasure(task.measures[0]);
 
   const groups = tieGroups(arenaIntervals(models, primary.id));
@@ -31,6 +34,10 @@ export function Overview() {
   const aaTop = [...models].filter((m) => m.aa).sort((a, b) => b.aa!.index - a.aa!.index)[0];
   const totalVotes = models.reduce((s, m) => s + (m.arenaScores.text?.overall?.votes ?? 0), 0);
   const tiedAtTop = groups[0]?.length ?? 0;
+  const labs = new Set(models.map((m) => m.provider)).size;
+  const cheapest = [...models].sort((a, b) => blendedPrice(a) - blendedPrice(b))[0];
+  const categories = Object.keys(dataset.arena.arenas.text?.categories ?? {}).length;
+  const ticker = [...models].sort((a, b) => (b.arenaScores.text?.overall?.rating ?? 0) - (a.arenaScores.text?.overall?.rating ?? 0));
   const compareIds = (top.length > 1 ? top : [...top, ...(groups[1] ?? []).map((e) => models.find((m) => m.id === e.id)!)])
     .slice(0, 3)
     .map((m) => m.id)
@@ -97,11 +104,26 @@ export function Overview() {
             {t('in', 'en')} “{primary.label}”
           </div>
           <div className="float f3" style={{ bottom: '33%', left: '6%' }}>
-            <span className="big">{num(totalVotes)}</span>
+            <CountUp className="big" value={totalVotes} format={num} />
             {t('blind votes from people', 'votos a ciegas de personas')}
           </div>
         </div>
       </section>
+
+      {ticker.length > 0 && (
+        <div className="ticker" aria-label={t('Models in this comparison', 'Modelos en esta comparación')}>
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="ticker-track" aria-hidden={copy === 1 || undefined}>
+              {ticker.map((m) => (
+                <li key={m.id}>
+                  <b>{m.name}</b>
+                  <span className="num">{money(blendedPrice(m))} / 1M</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      )}
 
       <div className="wrap">
         <section className="section" aria-labelledby="task-title">
@@ -171,28 +193,80 @@ export function Overview() {
           </div>
         </section>
 
-        <section className="section" aria-labelledby="how-title">
-          <h2 id="how-title">{t('Three honest rules', 'Tres reglas honestas')}</h2>
-          <div className="grid-3" style={{ marginTop: 'var(--s-4)' }}>
-            {[
-              { icon: 'scale' as const, title: t('Ties stay ties', 'Un empate es un empate'), body: t('If the margins of error overlap, there is no winner.', 'Si los márgenes de error se superponen, no hay ganador.') },
-              { icon: 'info' as const, title: t('Sources never blend', 'Las fuentes no se mezclan'), body: t('Benchmarks and votes sit side by side, never averaged.', 'Pruebas y votos van lado a lado, nunca promediados.') },
-              { icon: 'alert' as const, title: t('Gaps are shown', 'Los huecos se ven'), body: t('Missing data says “No data”. Nothing is guessed.', 'Si falta un dato dice “Sin datos”. Nada se inventa.') },
-            ].map((r) => (
-              <div className="panel" key={r.title}>
-                <Icon name={r.icon} size={22} />
-                <h3 style={{ marginTop: 12, fontSize: 'var(--t-lg)' }}>{r.title}</h3>
-                <p className="muted small" style={{ marginTop: 6 }}>
-                  {r.body}
-                </p>
+        <section className="section numbers" aria-labelledby="numbers-title">
+          <div className="hero-art art-tall" data-reveal>
+            <LiquidImage
+              src={img('iridescent-back.webp')}
+              srcSet={`${img('iridescent-back-sm.webp')} 800w, ${img('iridescent-back.webp')} 1600w`}
+              sizes="(max-width: 900px) 100vw, 40vw"
+              alt={t('The back of a glass-like head shining in pink, lilac and blue.', 'La nuca de una cabeza de vidrio que brilla en rosa, lila y celeste.')}
+            />
+            {cheapest && (
+              <div className="float f1" style={{ top: '7%', right: '6%' }}>
+                {t('Cheapest model', 'El modelo más barato')}
+                <span className="big">{money(blendedPrice(cheapest))}</span>
+                <b>{cheapest.name}</b>
               </div>
-            ))}
+            )}
+            <div className="float f2" style={{ bottom: '9%', left: '6%' }}>
+              <b>{t('Two sources, never mixed', 'Dos fuentes, nunca mezcladas')}</b>
+              {t('Lab tests and people’s votes', 'Pruebas de laboratorio y votos de la gente')}
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow" data-reveal>{t('By the numbers', 'En números')}</p>
+            <h2 id="numbers-title" data-reveal>
+              {t('Everything you need,', 'Todo lo que necesitás,')} <span className="serif">{t('in one place', 'en un solo lugar')}</span>
+            </h2>
+            <div className="stat-grid">
+              {[
+                { v: models.length, k: t('models compared', 'modelos comparados') },
+                { v: labs, k: t('AI labs', 'laboratorios de IA') },
+                { v: categories, k: t('task categories', 'categorías de tareas') },
+                { v: totalVotes, k: t('blind votes from people', 'votos a ciegas de personas') },
+              ].map((x, i) => (
+                <div className="stat-tile" key={x.k} data-reveal style={{ '--d': `${i * 90}ms` } as CSSProperties}>
+                  <CountUp className="v" value={x.v} format={num} />
+                  <span className="k">{x.k}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section rules" aria-labelledby="how-title">
+          <div className="rules-photo" data-reveal>
+            <img src={img('robot-lotus-sm.webp')} srcSet={`${img('robot-lotus-sm.webp')} 800w, ${img('robot-lotus.webp')} 1600w`} sizes="(max-width: 900px) 100vw, 50vw" alt={t('A white robot sitting cross-legged, calm, in front of a round mirror.', 'Un robot blanco sentado con las piernas cruzadas, tranquilo, frente a un espejo redondo.')} loading="lazy" />
+            <div className="float">
+              <b>{t('No hype, just data', 'Sin humo, solo datos')}</b>
+              {t('We show what is measured, and say what is not.', 'Mostramos lo que está medido y avisamos lo que no.')}
+            </div>
+          </div>
+          <div>
+            <h2 id="how-title" data-reveal>{t('Three honest rules', 'Tres reglas honestas')}</h2>
+            <div className="stack" style={{ marginTop: 'var(--s-4)' }}>
+              {[
+                { icon: 'scale' as const, title: t('Ties stay ties', 'Un empate es un empate'), body: t('If the margins of error overlap, there is no winner.', 'Si los márgenes de error se superponen, no hay ganador.') },
+                { icon: 'info' as const, title: t('Sources never blend', 'Las fuentes no se mezclan'), body: t('Benchmarks and votes sit side by side, never averaged.', 'Pruebas y votos van lado a lado, nunca promediados.') },
+                { icon: 'alert' as const, title: t('Gaps are shown', 'Los huecos se ven'), body: t('Missing data says “No data”. Nothing is guessed.', 'Si falta un dato dice “Sin datos”. Nada se inventa.') },
+              ].map((rr, i) => (
+                <div className="panel rule" key={rr.title} data-reveal style={{ '--d': `${i * 110}ms` } as CSSProperties}>
+                  <Icon name={rr.icon} size={22} />
+                  <div>
+                    <h3 style={{ fontSize: 'var(--t-lg)' }}>{rr.title}</h3>
+                    <p className="muted small" style={{ marginTop: 4 }}>
+                      {rr.body}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="section">
-          <div className="photo-band">
-            <img src={img('robot-hand-white-sm.webp')} srcSet={`${img('robot-hand-white-sm.webp')} 800w, ${img('robot-hand-white.webp')} 1600w`} sizes="100vw" alt={t('A white robotic hand reaching toward a human hand.', 'Una mano robótica blanca que se acerca a una mano humana.')} loading="lazy" />
+          <div className="photo-band" data-reveal>
+            <img src={img('touch-child-sm.webp')} srcSet={`${img('touch-child-sm.webp')} 800w, ${img('touch-child.webp')} 1600w`} sizes="100vw" alt={t('A child touches the fingertip of a white robot hand.', 'Una nena toca con el dedo la mano de un robot blanco.')} loading="lazy" />
             <div className="float">
               <b>{t('A snapshot, not a live feed', 'Una foto del momento, no datos en vivo')}</b>
               {t(`Collected on ${shortDate(dataset.snapshot.accessed)}. Check the provider before you commit.`, `Relevado el ${shortDate(dataset.snapshot.accessed)}. Confirmá con el proveedor antes de decidir.`)}{' '}
