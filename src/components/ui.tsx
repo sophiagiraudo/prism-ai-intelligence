@@ -1,4 +1,4 @@
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import { type CSSProperties, type ReactNode } from 'react';
 import { dataset, PROVIDER_COLOR, PROVIDER_SHAPE, providerName } from '../data';
 import type { Model, ProviderId } from '../data/schema';
 import { t } from '../lib/i18n';
@@ -114,28 +114,45 @@ export const HOLO = ['#f6c3ea', '#c9b0f6', '#8ecdf8', '#5fb4f2', '#bdf1ec'];
 /** The mark: a liquid iridescent orb with a small glass pyramid set into it.
     No outlines: the pyramid reads through light and shade alone, like a soft relief.
     The liquid turns underneath while the pyramid stays still, so the light seems to move across it. */
+/* Kaleidoscope cut: 12 mirrored wedges, each split into gem facets. No lines, only light (white) and shade (navy). */
+const KALEIDO = (() => {
+  const pt = (r: number, deg: number) => {
+    const a = (deg * Math.PI) / 180;
+    return `${(50 + r * Math.cos(a)).toFixed(1)} ${(50 + r * Math.sin(a)).toFixed(1)}`;
+  };
+  // tone > 0 lights the facet, tone < 0 shades it; odd wedges mirror their neighbours
+  const facets: { d: string; tone: number }[] = [];
+  for (let i = 0; i < 12; i++) {
+    const a0 = i * 30 - 90;
+    const a1 = a0 + 30;
+    const m = i % 2 === 1;
+    const in0 = pt(i % 2 ? 15 : 25, a0);
+    const in1 = pt(i % 2 ? 25 : 15, a1);
+    const mid = pt(47, a0 + 15);
+    const out0 = pt(76, a0);
+    const out1 = pt(76, a1);
+    const side = (light: number, dark: number) => (m ? dark : light);
+    facets.push({ d: `M50 50L${in0}L${in1}z`, tone: m ? 0.12 : 0.5 });
+    facets.push({ d: `M${in0}L${mid}L${in1}z`, tone: m ? 0.42 : -0.15 });
+    facets.push({ d: `M${in0}L${out0}L${mid}z`, tone: side(0.3, -0.35) });
+    facets.push({ d: `M${in1}L${mid}L${out1}z`, tone: side(-0.35, 0.3) });
+    facets.push({ d: `M${out0}L${out1}L${mid}z`, tone: m ? -0.1 : 0.18 });
+  }
+  return facets.map((f) => ({
+    d: f.d,
+    fill: f.tone > 0 ? '#fff' : '#2c3f8f',
+    opacity: +(f.tone > 0 ? f.tone * 0.55 : -f.tone * 0.4).toFixed(3),
+  }));
+})();
+
 export function PrismMark({ size, className = '' }: { size?: number; className?: string }) {
   const style = size ? ({ '--pm': `${size}px` } as CSSProperties) : undefined;
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   return (
     <span className={`prism-mark ${className}`} style={style} aria-hidden="true">
       <svg className="pm-facets" viewBox="0 0 100 100">
-        <defs>
-          <linearGradient id={`${id}l`} x1="35" y1="22" x2="38" y2="80" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#fff" stopOpacity=".85" />
-            <stop offset="1" stopColor="#fff" stopOpacity=".25" />
-          </linearGradient>
-          <linearGradient id={`${id}r`} x1="58" y1="22" x2="70" y2="78" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#fff" stopOpacity=".3" />
-            <stop offset="1" stopColor="#3a4f9c" stopOpacity=".16" />
-          </linearGradient>
-          <filter id={`${id}s`} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3.2" />
-          </filter>
-        </defs>
-        <path d="M52 24L25 75L54 86L83 75z" fill="#2c3f8f" fillOpacity=".22" filter={`url(#${id}s)`} />
-        <path d="M50 18L20 70L50 82z" fill={`url(#${id}l)`} />
-        <path d="M50 18L80 70L50 82z" fill={`url(#${id}r)`} />
+        {KALEIDO.map((f) => (
+          <path key={f.d} d={f.d} fill={f.fill} fillOpacity={f.opacity} />
+        ))}
       </svg>
     </span>
   );
