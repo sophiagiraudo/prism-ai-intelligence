@@ -1,0 +1,45 @@
+{
+  "name": "prism-ai-intelligence",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "data:arena": "node scripts/import-arena.mjs",
+    "data:build": "node scripts/build-data.mjs",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "lint": "oxlint --deny-warnings -A react/only-export-components src scripts",
+    "test": "vitest run",
+    "test:e2e": "node scripts/journeys.mjs",
+    "screens": "node scripts/screens.mjs",
+    "preview": "vite preview",
+    "postbuild": "node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\""
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^29.1.1",
+    "oxlint": "^1.97.0",
+    "playwright": "^1.65.2",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
