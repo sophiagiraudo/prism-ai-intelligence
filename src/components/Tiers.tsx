@@ -4,6 +4,7 @@ import { arenaIntervals, tieGroups } from '../lib/analysis';
 import { num } from '../lib/format';
 import { getMeasure } from '../lib/measures';
 import { ModelName } from './ui';
+import { t } from '../lib/i18n';
 
 /**
  * Arena ratings drawn as 95% intervals and grouped into "statistically tied" tiers.
@@ -13,7 +14,7 @@ export function Tiers({ models, measureId, compact }: { models: Model[]; measure
   const measure = getMeasure(measureId);
   const entries = arenaIntervals(models, measureId);
   const missing = models.filter((m) => !entries.some((e) => e.id === m.id));
-  if (!entries.length) return <p className="muted">No Arena data for this category.</p>;
+  if (!entries.length) return <p className="muted">{t('No Arena data for this category.', 'No hay datos de Arena para esta categoría.')}</p>;
 
   const groups = tieGroups(entries);
   const lo = Math.min(...entries.map((e) => e.lower)) - 6;
@@ -27,8 +28,8 @@ export function Tiers({ models, measureId, compact }: { models: Model[]; measure
       {shown.map((g, i) => (
         <div className="tier" key={g[0].id}>
           <div className="tier-head">
-            <span>{i === 0 ? 'Top group' : `Group ${i + 1}`} · {g.length === 1 ? 'clear of the next' : `${g.length} models statistically tied`}</span>
-            <span>Rating · 95% range</span>
+            <span>{i === 0 ? t('Top group', 'Grupo líder') : `${t('Group', 'Grupo')} ${i + 1}`} · {g.length === 1 ? t('clear of the next', 'separado del resto') : t(`${g.length} models tied`, `${g.length} modelos empatados`)}</span>
+            <span>{t('Rating · 95% range', 'Nota · rango 95%')}</span>
           </div>
           {g.map((e) => {
             const m = byId.get(e.id)!;
@@ -39,7 +40,7 @@ export function Tiers({ models, measureId, compact }: { models: Model[]; measure
                   <span className="bar" style={{ left: pct(e.lower), width: `calc(${pct(e.upper)} - ${pct(e.lower)})`, background: PROVIDER_COLOR[m.provider] }} />
                   <span className="pt" style={{ left: pct(e.rating), background: PROVIDER_COLOR[m.provider] }} />
                 </div>
-                <span className="num r" style={{ textAlign: 'right' }} aria-label={`${num(e.rating)}, 95% range ${num(e.lower)} to ${num(e.upper)}`}>
+                <span className="num r" style={{ textAlign: 'right' }} aria-label={t(`${num(e.rating)}, 95% range ${num(e.lower)} to ${num(e.upper)}`, `${num(e.rating)}, rango 95% de ${num(e.lower)} a ${num(e.upper)}`)}>
                   {num(e.rating)}
                   <span className="muted xs" style={{ display: 'block' }}>
                     ±{num((e.upper - e.lower) / 2)}
@@ -50,10 +51,10 @@ export function Tiers({ models, measureId, compact }: { models: Model[]; measure
           })}
         </div>
       ))}
-      {compact && groups.length > 2 && <p className="muted small" style={{ marginTop: 8 }}>{groups.length - 2} more group{groups.length - 2 > 1 ? 's' : ''} below.</p>}
+      {compact && groups.length > 2 && <p className="muted small" style={{ marginTop: 8 }}>{t(`${groups.length - 2} more group${groups.length - 2 > 1 ? 's' : ''} below.`, `${groups.length - 2} grupo${groups.length - 2 > 1 ? 's' : ''} más abajo.`)}</p>}
       {missing.length > 0 && (
         <p className="muted small" style={{ marginTop: 10 }}>
-          Not rated in “{measure.label}”: {missing.map((m) => m.name).join(', ')}.
+          {t('Not rated in', 'Sin nota en')} “{measure.label}”: {missing.map((m) => m.name).join(', ')}.
         </p>
       )}
     </div>

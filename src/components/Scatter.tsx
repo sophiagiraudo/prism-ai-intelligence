@@ -5,6 +5,7 @@ import type { Model } from '../data/schema';
 import { money, num } from '../lib/format';
 import type { Measure } from '../lib/measures';
 import { shapePath } from './ui';
+import { t as tr } from '../lib/i18n';
 
 interface Props {
   models: Model[];
@@ -15,7 +16,7 @@ interface Props {
   onToggle: (id: string) => void;
 }
 
-const fmt = (m: Measure, v: number) => (m.unit.startsWith('US$') ? money(v) : m.unit.startsWith('minutes') ? `${num(v, 1)} min` : num(v, m.source === 'arena' ? 0 : 0));
+const fmt = (m: Measure, v: number) => (m.unit.startsWith('US$') ? money(v) : m.unit.startsWith('min') ? `${num(v, 1)} min` : num(v, m.source === 'arena' ? 0 : 0));
 
 export function Scatter({ models, x, y, logX, selected, onToggle }: Props) {
   const box = useRef<HTMLDivElement>(null);
@@ -44,7 +45,7 @@ export function Scatter({ models, x, y, logX, selected, onToggle }: Props) {
   if (pts.length === 0) {
     return (
       <div className="empty panel" role="status">
-        None of the models in your filter have both “{x.label}” and “{y.label}”. Try another measure or clear a filter.
+        {tr(`None of these models have both “${x.label}” and “${y.label}”. Try another measure or clear a filter.`, `Ninguno de estos modelos tiene “${x.label}” y “${y.label}” a la vez. Probá otra medida o limpiá un filtro.`)}
       </div>
     );
   }
@@ -90,7 +91,7 @@ export function Scatter({ models, x, y, logX, selected, onToggle }: Props) {
 
   return (
     <div className="chart" ref={box}>
-      <svg width={width} height={height} role="img" aria-label={`Scatter chart: ${y.label} against ${x.label}, ${pts.length} models. The table below lists the same values.`}>
+      <svg width={width} height={height} role="img" aria-label={tr(`Scatter chart: ${y.label} against ${x.label}, ${pts.length} models. The table below lists the same values.`, `Gráfico de dispersión: ${y.label} contra ${x.label}, ${pts.length} modelos. La tabla de abajo tiene los mismos valores.`)}>
         <g className="grid">
           {yTicks.map((t) => (
             <line key={t} x1={m.left} x2={width - m.right} y1={yScale(t)} y2={yScale(t)} />
@@ -110,8 +111,8 @@ export function Scatter({ models, x, y, logX, selected, onToggle }: Props) {
           <line x1={m.left} x2={width - m.right} y1={height - m.bottom} y2={height - m.bottom} stroke="#b4c3d2" />
         </g>
         <text className="axis-title" x={(m.left + width - m.right) / 2} y={height - 10} textAnchor="middle">
-          {x.label} ({x.better === 'lower' ? 'lower is cheaper' : x.unit}
-          {logX ? ', log scale' : ''}) →
+          {x.label} ({x.better === 'lower' ? tr('lower is cheaper', 'menos es más barato') : x.unit}
+          {logX ? tr(', log scale', ', escala log.') : ''}) →
         </text>
         <text className="axis-title" transform={`translate(14 ${(m.top + height - m.bottom) / 2}) rotate(-90)`} textAnchor="middle">
           ↑ {y.label}
@@ -133,7 +134,7 @@ export function Scatter({ models, x, y, logX, selected, onToggle }: Props) {
               tabIndex={0}
               role="button"
               aria-pressed={sel}
-              aria-label={`${mod.name}: ${y.label} ${fmt(y, yv)}, ${x.label} ${fmt(x, xv)}. ${sel ? 'Selected for comparison.' : 'Press Enter to select for comparison.'}`}
+              aria-label={`${mod.name}: ${y.label} ${fmt(y, yv)}, ${x.label} ${fmt(x, xv)}. ${sel ? tr('Selected for comparison.', 'Elegido para comparar.') : tr('Press Enter to select for comparison.', 'Enter para elegirlo y comparar.')}`}
               onMouseEnter={() => setHover(mod.id)}
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(mod.id)}
@@ -167,14 +168,14 @@ export function Scatter({ models, x, y, logX, selected, onToggle }: Props) {
             {hovered.ci && (
               <span className="num">
                 {' '}
-                (95% range {num(hovered.ci.lower)}–{num(hovered.ci.upper)})
+                ({tr('95% range', 'rango 95%')} {num(hovered.ci.lower)}–{num(hovered.ci.upper)})
               </span>
             )}
           </div>
           <div>
             {x.label}: <span className="num">{fmt(x, hovered.xv)}</span>
           </div>
-          {hovered.ci && <div className="xs">Measured as {hovered.ci.variant}</div>}
+          {hovered.ci && <div className="xs">{tr('Measured as', 'Medido como')} {hovered.ci.variant}</div>}
         </div>
       )}
     </div>

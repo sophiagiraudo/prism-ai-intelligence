@@ -8,6 +8,8 @@ import { blendedPrice } from '../lib/cost';
 import { money, num } from '../lib/format';
 import { COST_MEASURES, getMeasure, QUALITY_MEASURES, SOURCE_LABEL } from '../lib/measures';
 import { href, useParamSetter, useRoute } from '../lib/router';
+import { Guide, NextStep } from '../components/Guide';
+import { t } from '../lib/i18n';
 
 const PRICE_STEPS = [0.5, 1, 2, 5, 10, 20];
 
@@ -67,21 +69,22 @@ export function Explore() {
 
   return (
     <div className="wrap">
-      <PageHead eyebrow="Explore" title="Quality against price, model by model" lede="Choose what to measure on each axis. Click a point or a row to pick up to three models to compare." />
+      <PageHead eyebrow={t('Explore', 'Explorar')} title={t('Quality against price', 'Calidad contra precio')} lede={t('Each dot is a model. Higher is better, further left is cheaper.', 'Cada punto es un modelo. Más arriba es mejor, más a la izquierda es más barato.')} />
+      <Guide page="explore" />
 
-      <div className="panel panel-tight" role="group" aria-label="Chart settings and filters">
+      <div className="panel panel-tight" role="group" aria-label={t('Chart settings and filters', 'Ajustes y filtros del gráfico')}>
         <div className="grid-3" style={{ gap: 'var(--s-4)' }}>
-          <label className="field">
-            <span>Up: quality measure</span>
+          <label className="field" data-step="1">
+            <span>{t('Up: quality', 'Arriba: calidad')}</span>
             <select className="select" value={y.id} onChange={(e) => set({ y: e.target.value })}>
-              <optgroup label="Lab benchmark (Artificial Analysis)">
+              <optgroup label={t('Lab benchmark (Artificial Analysis)', 'Prueba de laboratorio (Artificial Analysis)')}>
                 {QUALITY_MEASURES.filter((m) => m.source === 'aa').map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.label}
                   </option>
                 ))}
               </optgroup>
-              <optgroup label="People’s preference (LMArena)">
+              <optgroup label={t('People’s preference (LMArena)', 'Preferencia de la gente (LMArena)')}>
                 {QUALITY_MEASURES.filter((m) => m.source === 'arena').map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.label}
@@ -91,7 +94,7 @@ export function Explore() {
             </select>
           </label>
           <label className="field">
-            <span>Across: cost measure</span>
+            <span>{t('Across: cost', 'Horizontal: costo')}</span>
             <select className="select" value={x.id} onChange={(e) => set({ x: e.target.value === 'aa.cost' ? 'aa.cost' : null })}>
               {COST_MEASURES.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -101,19 +104,19 @@ export function Explore() {
             </select>
           </label>
           <label className="field">
-            <span>Most you’d pay (blended, per 1M tokens)</span>
+            <span>{t('Max price (per 1M tokens)', 'Precio máximo (por 1M tokens)')}</span>
             <select className="select" value={maxBlended ?? ''} onChange={(e) => set({ max: e.target.value || null })}>
-              <option value="">Any price</option>
+              <option value="">{t('Any price', 'Cualquier precio')}</option>
               {PRICE_STEPS.map((p) => (
                 <option key={p} value={p}>
-                  Up to {money(p)}
+                  {t('Up to', 'Hasta')} {money(p)}
                 </option>
               ))}
             </select>
           </label>
         </div>
         <div className="spread" style={{ marginTop: 'var(--s-4)', alignItems: 'center' }}>
-          <div className="pills" role="group" aria-label="Providers">
+          <div className="pills" role="group" aria-label={t('Providers', 'Empresas')} data-step="2">
             {PROVIDERS.map((p) => (
               <button key={p} type="button" className="pill" aria-pressed={providers.includes(p)} onClick={() => toggleProvider(p)}>
                 <ProviderGlyph provider={p} /> {providerName(p)}
@@ -122,17 +125,17 @@ export function Explore() {
           </div>
           <div className="row">
             <label className="check">
-              <input type="checkbox" checked={imageInput} onChange={(e) => set({ img: e.target.checked ? '1' : null })} /> Accepts images
+              <input type="checkbox" checked={imageInput} onChange={(e) => set({ img: e.target.checked ? '1' : null })} /> {t('Accepts images', 'Acepta imágenes')}
             </label>
             <label className="check">
-              <input type="checkbox" checked={openWeights} onChange={(e) => set({ ow: e.target.checked ? '1' : null })} /> Open weights
+              <input type="checkbox" checked={openWeights} onChange={(e) => set({ ow: e.target.checked ? '1' : null })} /> {t('Open weights', 'Pesos abiertos')}
             </label>
             <label className="check">
-              <input type="checkbox" checked={logX} onChange={(e) => set({ log: e.target.checked ? null : '0' })} /> Log scale
+              <input type="checkbox" checked={logX} onChange={(e) => set({ log: e.target.checked ? null : '0' })} /> {t('Log scale', 'Escala logarítmica')}
             </label>
             {filtersActive && (
               <button type="button" className="btn btn-sm btn-ghost" onClick={() => set({ p: null, img: null, ow: null, max: null })}>
-                Clear filters
+                {t('Clear filters', 'Limpiar filtros')}
               </button>
             )}
           </div>
@@ -146,61 +149,61 @@ export function Explore() {
               {y.label} <span className="muted">vs</span> {x.label}
             </h2>
             <p className="muted small">
-              {y.description} {y.source === 'arena' && 'Vertical lines show the 95% range of each rating.'}
+              {y.description} {y.source === 'arena' && t('Vertical lines show the 95% range.', 'Las líneas verticales muestran el rango de 95%.')}
             </p>
           </div>
           <ProviderLegend providers={PROVIDERS} />
         </div>
         {visible.length === 0 ? (
           <div className="empty" role="status">
-            No models match these filters.{' '}
+            {t('No models match these filters.', 'Ningún modelo cumple estos filtros.')}{' '}
             <button type="button" className="btn btn-sm" onClick={() => set({ p: null, img: null, ow: null, max: null })}>
-              Clear filters
+              {t('Clear filters', 'Limpiar filtros')}
             </button>
           </div>
         ) : (
-          <Scatter models={visible} x={x} y={y} logX={logX} selected={selected} onToggle={toggleSelect} />
+          <div data-step="3"><Scatter models={visible} x={x} y={y} logX={logX} selected={selected} onToggle={toggleSelect} /></div>
         )}
         {missingY.length > 0 && visible.length > 0 && (
           <p className="note" style={{ marginTop: 'var(--s-3)' }}>
             <Icon name="info" />
             <span>
-              Not plotted, no data for this pair of measures: {missingY.map((m) => m.name).join(', ')}.
+              {t('Not plotted (no data)', 'Sin graficar (sin datos)')}: {missingY.map((m) => m.name).join(', ')}.
             </span>
           </p>
         )}
-        {y.source !== 'arena' && x.id === 'aa.cost' && <p className="muted xs" style={{ marginTop: 8 }}>Both axes come from the same Artificial Analysis run.</p>}
+        {y.source !== 'arena' && x.id === 'aa.cost' && <p className="muted xs" style={{ marginTop: 8 }}>{t('Both axes come from the same Artificial Analysis run.', 'Los dos ejes vienen de la misma corrida de Artificial Analysis.')}</p>}
       </section>
 
       <div className="spread" style={{ marginTop: 'var(--s-5)', alignItems: 'center' }}>
         <p className="small">
-          <b>{selected.length}</b> of 3 selected{selected.length > 0 && `: ${selected.map((id) => models.find((m) => m.id === id)!.name).join(', ')}`}
+          <b>{selected.length}</b> {t('of 3 selected', 'de 3 elegidos')}{selected.length > 0 && `: ${selected.map((id) => models.find((m) => m.id === id)!.name).join(', ')}`}
         </p>
         <div className="row">
           <button type="button" className="btn btn-sm" onClick={exportCsv}>
-            <Icon name="download" size={14} /> Download table (CSV)
+            <Icon name="download" size={14} /> {t('Download table (CSV)', 'Descargar tabla (CSV)')}
           </button>
           <a className="btn btn-sm btn-primary" href={href('compare', { m: selected.join(',') })} aria-disabled={selected.length < 2}>
-            Compare selected <Icon name="arrow" size={14} />
+            {t('Compare selected', 'Comparar elegidos')} <Icon name="arrow" size={14} />
           </a>
         </div>
       </div>
 
       <div className="table-wrap" style={{ marginTop: 'var(--s-3)' }}>
         <table>
-          <caption className="sr-only">Same values as the chart, for {visible.length} models</caption>
+          <caption className="sr-only">{t(`Same values as the chart, for ${visible.length} models`, `Los mismos valores del gráfico, para ${visible.length} modelos`)}</caption>
           <thead>
             <tr>
-              <th scope="col">Pick</th>
-              <th scope="col">{sortBtn('name', 'Model')}</th>
+              <th scope="col">{t('Pick', 'Elegir')}</th>
+              <th scope="col">{sortBtn('name', t('Model', 'Modelo'))}</th>
               <th scope="col" className="r">
                 {sortBtn('y', y.label)}
               </th>
               <th scope="col" className="r">
                 {sortBtn('x', x.label)}
               </th>
-              <th scope="col" className="r">Input / output per 1M</th>
-              <th scope="col">Notes</th>
+              <th scope="col" className="r">{t('Input / output per 1M', 'Entrada / salida por 1M')}</th>
+              <th scope="col">{t('Notes', 'Notas')}</th>
             </tr>
           </thead>
           <tbody>
@@ -212,23 +215,23 @@ export function Explore() {
               return (
                 <tr key={m.id} className={sel ? 'is-selected' : undefined}>
                   <td>
-                    <input type="checkbox" checked={sel} onChange={() => toggleSelect(m.id)} aria-label={`Select ${m.name} for comparison`} style={{ width: 18, height: 18, accentColor: 'var(--ink)' }} />
+                    <input type="checkbox" checked={sel} onChange={() => toggleSelect(m.id)} aria-label={t(`Select ${m.name} for comparison`, `Elegir ${m.name} para comparar`)} style={{ width: 18, height: 18, accentColor: 'var(--ink)' }} />
                   </td>
                   <td>
                     <ModelName model={m} sub />
                   </td>
                   <td className="r num">
-                    {yv === null ? <span className="muted">No data</span> : y.unit.startsWith('US$') ? money(yv) : y.unit.startsWith('min') ? `${num(yv, 1)} min` : num(yv)}
-                    {ci && <span className="muted xs" style={{ display: 'block' }}>±{num((ci.upper - ci.lower) / 2)} · {num(ci.votes)} votes</span>}
+                    {yv === null ? <span className="muted">{t('No data', 'Sin datos')}</span> : y.unit.startsWith('US$') ? money(yv) : y.unit.startsWith('min') ? `${num(yv, 1)} min` : num(yv)}
+                    {ci && <span className="muted xs" style={{ display: 'block' }}>±{num((ci.upper - ci.lower) / 2)} · {num(ci.votes)} {t('votes', 'votos')}</span>}
                   </td>
-                  <td className="r num">{xv === null ? <span className="muted">No data</span> : money(xv)}</td>
+                  <td className="r num">{xv === null ? <span className="muted">{t('No data', 'Sin datos')}</span> : money(xv)}</td>
                   <td className="r num">
                     {money(m.pricing.input)} / {money(m.pricing.output)}
-                    <span className="muted xs" style={{ display: 'block' }}>blended {money(blendedPrice(m))}</span>
+                    <span className="muted xs" style={{ display: 'block' }}>{t('blended', 'combinado')} {money(blendedPrice(m))}</span>
                   </td>
                   <td className="small" style={{ minWidth: 180 }}>
-                    {m.openWeights && <span className="tag tag-accent">Open weights</span>} {m.pricing.scheduled && <span className="tag tag-warn">Price changes {m.pricing.scheduled.from}</span>}{' '}
-                    {m.pricing.offPeak && <span className="tag">Off-peak discount</span>} {m.pricing.longPrompt && <span className="tag">Long-prompt tier</span>}
+                    {m.openWeights && <span className="tag tag-accent">{t('Open weights', 'Pesos abiertos')}</span>} {m.pricing.scheduled && <span className="tag tag-warn">{t('Price changes', 'Cambia de precio el')} {m.pricing.scheduled.from}</span>}{' '}
+                    {m.pricing.offPeak && <span className="tag">{t('Off-peak discount', 'Descuento fuera de pico')}</span>} {m.pricing.longPrompt && <span className="tag">{t('Long-prompt tier', 'Tarifa para textos largos')}</span>}
                   </td>
                 </tr>
               );
@@ -236,6 +239,7 @@ export function Explore() {
           </tbody>
         </table>
       </div>
+      <NextStep page="explore" />
     </div>
   );
 }

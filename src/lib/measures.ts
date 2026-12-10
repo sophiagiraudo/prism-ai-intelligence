@@ -3,6 +3,7 @@
 // into one score except in the Decision lab, which is labelled as a personal heuristic.
 import type { ArenaId, ArenaScore, Model } from '../data/schema';
 import { blendedPrice } from './cost';
+import { t } from './i18n';
 
 export type MeasureSource = 'aa' | 'arena' | 'price';
 
@@ -20,19 +21,20 @@ export interface Measure {
   category?: string;
 }
 
-const ARENA_LABELS: Record<string, { label: string; description: string }> = {
-  'text.overall': { label: 'Overall chat preference', description: 'Which answer people preferred in blind, side-by-side chats, across all prompts.' },
-  'text.coding': { label: 'Coding chats', description: 'Blind preference votes on prompts that ask for code.' },
-  'text.creative_writing': { label: 'Creative writing', description: 'Blind preference votes on stories, poems and other creative prompts.' },
-  'text.hard_prompts': { label: 'Hard prompts', description: 'Blind preference votes on prompts tagged as complex, specific and demanding.' },
-  'text.math': { label: 'Math', description: 'Blind preference votes on math prompts.' },
-  'text.instruction_following': { label: 'Following instructions', description: 'Blind preference votes on prompts with explicit constraints to respect.' },
-  'text.multi_turn': { label: 'Long conversations', description: 'Blind preference votes on chats with more than one turn.' },
-  'text.longer_query': { label: 'Long questions', description: 'Blind preference votes on prompts of 500 tokens or more.' },
-  'text.non_english': { label: 'Non-English prompts', description: 'Blind preference votes on prompts written in languages other than English.' },
-  'text.expert': { label: 'Expert questions', description: 'Blind preference votes on prompts that need professional-level knowledge.' },
-  'vision.overall': { label: 'Understanding images', description: 'Blind preference votes on prompts that include an image (separate vision arena).' },
-  'webdev.overall': { label: 'Building web apps', description: 'Blind preference votes on generated, runnable web apps (separate WebDev arena).' },
+type Text = [en: string, es: string];
+const ARENA_LABELS: Record<string, { label: Text; description: Text }> = {
+  'text.overall': { label: ['Overall chat preference', 'Preferencia general en chat'], description: ['Which answer people preferred in blind, side-by-side chats.', 'Qué respuesta prefirió la gente en chats a ciegas, lado a lado.'] },
+  'text.coding': { label: ['Coding chats', 'Chats de programación'], description: ['Blind votes on prompts that ask for code.', 'Votos a ciegas en pedidos de código.'] },
+  'text.creative_writing': { label: ['Creative writing', 'Escritura creativa'], description: ['Blind votes on stories, poems and other creative prompts.', 'Votos a ciegas en cuentos, poemas y otros textos creativos.'] },
+  'text.hard_prompts': { label: ['Hard prompts', 'Pedidos difíciles'], description: ['Blind votes on complex, demanding prompts.', 'Votos a ciegas en pedidos complejos y exigentes.'] },
+  'text.math': { label: ['Math', 'Matemática'], description: ['Blind votes on math prompts.', 'Votos a ciegas en pedidos de matemática.'] },
+  'text.instruction_following': { label: ['Following instructions', 'Seguir instrucciones'], description: ['Blind votes on prompts with explicit rules to respect.', 'Votos a ciegas en pedidos con reglas explícitas.'] },
+  'text.multi_turn': { label: ['Long conversations', 'Conversaciones largas'], description: ['Blind votes on chats with more than one turn.', 'Votos a ciegas en chats de más de un turno.'] },
+  'text.longer_query': { label: ['Long questions', 'Preguntas largas'], description: ['Blind votes on prompts of 500 tokens or more.', 'Votos a ciegas en pedidos de 500 tokens o más.'] },
+  'text.non_english': { label: ['Non-English prompts', 'Pedidos en otros idiomas'], description: ['Blind votes on prompts not written in English.', 'Votos a ciegas en pedidos que no están en inglés.'] },
+  'text.expert': { label: ['Expert questions', 'Preguntas de experto'], description: ['Blind votes on prompts that need professional knowledge.', 'Votos a ciegas en pedidos que requieren saber profesional.'] },
+  'vision.overall': { label: ['Understanding images', 'Entender imágenes'], description: ['Blind votes on prompts that include an image.', 'Votos a ciegas en pedidos que incluyen una imagen.'] },
+  'webdev.overall': { label: ['Building web apps', 'Crear apps web'], description: ['Blind votes on generated, runnable web apps.', 'Votos a ciegas en apps web generadas y funcionando.'] },
 };
 
 function arenaMeasure(arenaId: ArenaId, category: string): Measure {
@@ -41,11 +43,17 @@ function arenaMeasure(arenaId: ArenaId, category: string): Measure {
   const arena = (m: Model) => m.arenaScores[arenaId]?.[category] ?? null;
   return {
     id: `arena.${key}`,
-    label: meta.label,
+    get label() {
+      return t(...meta.label);
+    },
     source: 'arena',
     better: 'higher',
-    unit: 'Arena rating',
-    description: meta.description,
+    get unit() {
+      return t('Arena rating', 'nota de Arena');
+    },
+    get description() {
+      return t(...meta.description);
+    },
     get: (m) => arena(m)?.rating ?? null,
     arena,
     arenaId,
@@ -56,29 +64,47 @@ function arenaMeasure(arenaId: ArenaId, category: string): Measure {
 export const MEASURES: Measure[] = [
   {
     id: 'aa.index',
-    label: 'Intelligence Index',
+    get label() {
+      return t('Intelligence Index', 'Índice de inteligencia');
+    },
     source: 'aa',
     better: 'higher',
-    unit: 'index, 0–100',
-    description: 'Artificial Analysis Intelligence Index v5.0.2: nine evaluations of knowledge work, coding, science and general reasoning, run by the same lab on every model.',
+    get unit() {
+      return t('index, 0–100', 'índice, 0–100');
+    },
+    get description() {
+      return t('Nine tests of knowledge work, coding, science and reasoning, run by Artificial Analysis on every model.', 'Nueve pruebas de trabajo de conocimiento, programación, ciencia y razonamiento, que Artificial Analysis corre en cada modelo.');
+    },
     get: (m) => m.aa?.index ?? null,
   },
   {
     id: 'aa.cost',
-    label: 'Cost to run the index',
+    get label() {
+      return t('Cost to run the index', 'Costo de correr el índice');
+    },
     source: 'aa',
     better: 'lower',
-    unit: 'US$ per task',
-    description: 'What Artificial Analysis paid, on average, per task while running its index. Includes the tokens a model spends thinking.',
+    get unit() {
+      return t('US$ per task', 'US$ por tarea');
+    },
+    get description() {
+      return t('Average cost per task, including the tokens a model spends thinking.', 'Costo promedio por tarea, incluidos los tokens que el modelo gasta pensando.');
+    },
     get: (m) => m.aa?.costPerTask ?? null,
   },
   {
     id: 'aa.time',
-    label: 'Time per index task',
+    get label() {
+      return t('Time per index task', 'Tiempo por tarea');
+    },
     source: 'aa',
     better: 'lower',
-    unit: 'minutes per task',
-    description: 'Average minutes per task while Artificial Analysis ran its index.',
+    get unit() {
+      return t('minutes per task', 'minutos por tarea');
+    },
+    get description() {
+      return t('Average minutes per task in the Artificial Analysis run.', 'Minutos promedio por tarea en la corrida de Artificial Analysis.');
+    },
     get: (m) => m.aa?.minutesPerTask ?? null,
   },
   ...Object.keys(ARENA_LABELS).map((k) => {
@@ -87,29 +113,47 @@ export const MEASURES: Measure[] = [
   }),
   {
     id: 'price.blended',
-    label: 'Blended list price',
+    get label() {
+      return t('Blended list price', 'Precio combinado');
+    },
     source: 'price',
     better: 'lower',
-    unit: 'US$ per 1M tokens',
-    description: 'List price for 3 input tokens and 1 output token, averaged. A convention for comparing; your real mix may differ.',
+    get unit() {
+      return t('US$ per 1M tokens', 'US$ por 1M tokens');
+    },
+    get description() {
+      return t('List price for 3 input tokens per 1 output token. Your real mix may differ.', 'Precio de lista para 3 tokens de entrada por 1 de salida. Tu uso real puede variar.');
+    },
     get: (m) => blendedPrice(m),
   },
   {
     id: 'price.input',
-    label: 'Input price',
+    get label() {
+      return t('Input price', 'Precio de entrada');
+    },
     source: 'price',
     better: 'lower',
-    unit: 'US$ per 1M tokens',
-    description: 'Official list price for tokens you send.',
+    get unit() {
+      return t('US$ per 1M tokens', 'US$ por 1M tokens');
+    },
+    get description() {
+      return t('Official price for tokens you send.', 'Precio oficial de los tokens que enviás.');
+    },
     get: (m) => m.pricing.input,
   },
   {
     id: 'price.output',
-    label: 'Output price',
+    get label() {
+      return t('Output price', 'Precio de salida');
+    },
     source: 'price',
     better: 'lower',
-    unit: 'US$ per 1M tokens',
-    description: 'Official list price for tokens the model writes.',
+    get unit() {
+      return t('US$ per 1M tokens', 'US$ por 1M tokens');
+    },
+    get description() {
+      return t('Official price for tokens the model writes.', 'Precio oficial de los tokens que escribe el modelo.');
+    },
     get: (m) => m.pricing.output,
   },
 ];
@@ -127,18 +171,31 @@ export interface Task {
 }
 
 /** Use cases mapped to the Arena categories that actually measure them. */
+const task = (id: string, label: Text, blurb: Text, measures: string[]): Task => ({
+  id,
+  get label() {
+    return t(...label);
+  },
+  get blurb() {
+    return t(...blurb);
+  },
+  measures,
+});
+
 export const TASKS: Task[] = [
-  { id: 'general', label: 'Everyday assistant', blurb: 'Questions, summaries, drafting and back-and-forth chat.', measures: ['arena.text.overall', 'arena.text.instruction_following', 'arena.text.multi_turn', 'arena.text.longer_query'] },
-  { id: 'coding', label: 'Coding', blurb: 'Writing, fixing and explaining code, or building small web apps.', measures: ['arena.text.coding', 'arena.webdev.overall'] },
-  { id: 'writing', label: 'Writing', blurb: 'Stories, copy and other creative text.', measures: ['arena.text.creative_writing'] },
-  { id: 'analysis', label: 'Analysis', blurb: 'Hard reasoning, math and expert-level questions.', measures: ['arena.text.hard_prompts', 'arena.text.math', 'arena.text.expert'] },
-  { id: 'images', label: 'Images', blurb: 'Reading charts, screenshots and photos.', measures: ['arena.vision.overall'] },
-  { id: 'languages', label: 'Other languages', blurb: 'Prompts written in languages other than English.', measures: ['arena.text.non_english'] },
+  task('general', ['Everyday assistant', 'Asistente diario'], ['Questions, summaries and drafts.', 'Preguntas, resúmenes y borradores.'], ['arena.text.overall', 'arena.text.instruction_following', 'arena.text.multi_turn', 'arena.text.longer_query']),
+  task('coding', ['Coding', 'Programar'], ['Write, fix and explain code.', 'Escribir, corregir y explicar código.'], ['arena.text.coding', 'arena.webdev.overall']),
+  task('writing', ['Writing', 'Escribir'], ['Stories, copy and creative text.', 'Cuentos, textos y contenido creativo.'], ['arena.text.creative_writing']),
+  task('analysis', ['Analysis', 'Analizar'], ['Hard reasoning, math, expert questions.', 'Razonamiento difícil, matemática, preguntas de experto.'], ['arena.text.hard_prompts', 'arena.text.math', 'arena.text.expert']),
+  task('images', ['Images', 'Imágenes'], ['Read charts, screenshots and photos.', 'Leer gráficos, capturas y fotos.'], ['arena.vision.overall']),
+  task('languages', ['Other languages', 'Otros idiomas'], ['Prompts not written in English.', 'Pedidos que no están en inglés.'], ['arena.text.non_english']),
 ];
 export const taskById = (id: string | null) => TASKS.find((t) => t.id === id) ?? TASKS[0];
 
 export const SOURCE_LABEL: Record<MeasureSource, string> = {
   aa: 'Artificial Analysis',
   arena: 'LMArena',
-  price: 'Official price lists',
+  get price() {
+    return t('Official price lists', 'Precios oficiales');
+  },
 };

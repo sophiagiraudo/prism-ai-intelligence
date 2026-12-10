@@ -154,6 +154,7 @@ main {
   color: var(--ink);
 }
 .brand small {
+  display: block;
   font-weight: 450;
   letter-spacing: 0;
   color: var(--ink-3);
@@ -944,4 +945,331 @@ table.fixed th:first-child {
 main:focus,
 main:focus-visible {
   box-shadow: none;
+}
+
+/* ---------- Logo: light enters the prism and leaves as a spectrum ---------- */
+.prism-mark {
+  width: auto;
+  height: 34px;
+  overflow: visible;
+}
+.pm-beam {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 3 3;
+  animation: pm-beam 1.1s linear infinite;
+}
+.pm-ray {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 26;
+  stroke-dashoffset: 0;
+  transform-origin: 27.6px 16px;
+  animation: pm-ray 3.2s var(--ease) infinite;
+}
+.pm-shine {
+  animation: pm-shine 4.5s ease-in-out infinite;
+}
+.brand:hover .pm-ray {
+  animation-duration: 1.4s;
+}
+.brand-word {
+  background: linear-gradient(90deg, var(--ink) 0 30%, #ff8a7a 40%, #6fb6f5 50%, var(--ink) 60% 100%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.9s var(--ease);
+}
+.brand:hover .brand-word {
+  background-position: 0 0;
+}
+@keyframes pm-beam {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes pm-ray {
+  0%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  45% {
+    opacity: 0.45;
+    transform: scaleX(0.72);
+  }
+}
+@keyframes pm-shine {
+  0%,
+  60% {
+    transform: skewX(-20deg) translateX(0);
+  }
+  100% {
+    transform: skewX(-20deg) translateX(60px);
+  }
+}
+
+/* ---------- Top-bar tools: guide toggle + language ---------- */
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tool-btn,
+.lang button {
+  font: inherit;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: var(--r-pill);
+  padding: 7px 11px;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.tool-btn[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.lang {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  padding: 3px;
+}
+.lang button {
+  border: 0;
+  padding: 4px 9px;
+  background: transparent;
+}
+.lang button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+@media (max-width: 1240px) {
+  .tool-btn span {
+    display: none;
+  }
+}
+@media (min-width: 901px) {
+  .nav {
+    margin-left: auto;
+  }
+}
+
+/* ---------- Guide ---------- */
+.guide {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin: 0 0 var(--s-5);
+  padding: 12px 44px 12px 16px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(110deg, #fff6f1, #eefaf5 40%, #eef5fd 70%, #f6f0fd);
+  border: 1px solid var(--line);
+  animation: guide-in 0.5s var(--ease) both;
+}
+.guide-title {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+.guide ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--t-sm);
+  color: var(--ink);
+}
+.step-n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.guide-close {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  translate: 0 -50%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.guide-close:hover {
+  background: rgb(13 27 46 / 0.06);
+  color: var(--ink);
+}
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+/* Matching number badges on the controls each step refers to */
+[data-step] {
+  position: relative;
+}
+.guide-on [data-step]::before {
+  content: attr(data-step);
+  position: absolute;
+  z-index: 5;
+  top: -13px;
+  right: -13px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font: 700 12px/1 var(--font-mono);
+  box-shadow: 0 0 0 3px var(--canvas);
+  animation: step-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes step-pulse {
+  0% {
+    box-shadow: 0 0 0 3px var(--canvas), 0 0 0 3px rgb(111 182 245 / 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 3px var(--canvas), 0 0 0 14px rgb(111 182 245 / 0);
+  }
+}
+
+/* Next step, at the end of each tool page */
+.next-step {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Hero: 1-2-3 journey ---------- */
+.journey {
+  list-style: none;
+  padding: 0;
+  margin: var(--s-6) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-3);
+}
+.journey a {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  height: 100%;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.55);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.journey a:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
+  border-color: var(--line-strong);
+}
+.journey b {
+  display: block;
+  font-size: var(--t-sm);
+}
+.journey .xs {
+  display: block;
+  margin-top: 2px;
+}
+@media (max-width: 620px) {
+  .journey {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Hero: animated photo ---------- */
+.hero-art canvas.liquid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.hero-art canvas.liquid.live {
+  opacity: 1;
+}
+.hero-art::after {
+  z-index: 1;
+}
+.hero-art .float {
+  animation: float-bob 7s ease-in-out infinite;
+}
+.hero-art .float.f2 {
+  animation-delay: -2.3s;
+}
+.hero-art .float.f3 {
+  animation-delay: -4.6s;
+}
+@keyframes float-bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-beam,
+  .pm-ray,
+  .pm-shine,
+  .hero-art .float,
+  .guide,
+  .guide-on [data-step]::before {
+    animation: none;
+  }
+}
+@media (max-width: 560px) {
+  .brand small {
+    display: none;
+  }
+  .prism-mark {
+    height: 28px;
+  }
+  .top-tools {
+    gap: 6px;
+  }
 }

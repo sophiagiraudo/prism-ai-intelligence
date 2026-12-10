@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { dataset, PROVIDER_COLOR, PROVIDER_SHAPE, providerName } from '../data';
 import type { Model, ProviderId } from '../data/schema';
+import { t } from '../lib/i18n';
 
 /** SVG path for a provider shape centred on (0,0) with radius r — shared by charts and legends. */
 export function shapePath(provider: ProviderId, r: number): string {
@@ -38,7 +39,7 @@ export function ModelName({ model, sub }: { model: Model; sub?: boolean }) {
 
 export function ProviderLegend({ providers }: { providers: ProviderId[] }) {
   return (
-    <div className="legend" aria-label="Provider legend">
+    <div className="legend" aria-label={t('Provider legend', 'Referencia de empresas')}>
       {providers.map((p) => (
         <span key={p}>
           <ProviderGlyph provider={p} />
@@ -64,15 +65,15 @@ export function SourceLink({ id, children }: { id: string; children?: ReactNode 
   const s = dataset.sources[id];
   if (!s) return null;
   return (
-    <a href={s.url} target="_blank" rel="noreferrer" title={`${s.name} — accessed ${s.accessed}`}>
+    <a href={s.url} target="_blank" rel="noreferrer" title={`${s.name} — ${t('accessed', 'consultado')} ${s.accessed}`}>
       {children ?? s.name}
     </a>
   );
 }
 
 export const Missing = ({ why }: { why?: string }) => (
-  <span className="muted" title={why ?? 'Not published by the sources reviewed'}>
-    No data
+  <span className="muted" title={why ?? t('Not published by the sources reviewed', 'No lo publican las fuentes revisadas')}>
+    {t('No data', 'Sin datos')}
   </span>
 );
 
@@ -107,20 +108,42 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
   );
 }
 
-export function PrismMark() {
+const RAYS = ['#ff8a7a', '#ffc46b', '#7fdcb4', '#6fb6f5', '#b38df0'];
+
+/** Logo: a beam of light enters the prism and leaves as a spectrum. Animated unless the user asks for less motion. */
+export function PrismMark({ size = 34 }: { size?: number }) {
   return (
-    <svg className="prism-mark" viewBox="0 0 32 32" aria-hidden="true">
+    <svg className="prism-mark" viewBox="0 0 52 32" width={(size * 52) / 32} height={size} aria-hidden="true">
       <defs>
-        <linearGradient id="pm" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffc9ae" />
-          <stop offset=".35" stopColor="#bdeedd" />
-          <stop offset=".7" stopColor="#a9d4fa" />
-          <stop offset="1" stopColor="#dcc4f4" />
+        <linearGradient id="pm-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffd9c7" />
+          <stop offset=".35" stopColor="#c9f2e3" />
+          <stop offset=".7" stopColor="#bcdcfb" />
+          <stop offset="1" stopColor="#e3d0f7" />
         </linearGradient>
+        <linearGradient id="pm-shine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset=".5" stopColor="#fff" stopOpacity=".9" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id="pm-clip">
+          <path d="M22 4L35 27H9z" />
+        </clipPath>
       </defs>
-      <path d="M16 3L29 27H3z" fill="url(#pm)" />
-      <path d="M16 3L29 27H3z" fill="none" stroke="#0d1b2e" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M16 3v24M16 15l13 12" stroke="#0d1b2e" strokeWidth="1.4" opacity=".55" />
+      {/* incoming beam */}
+      <path className="pm-beam" d="M0 22.5L15.1 16.4" />
+      {/* spectrum, fanning out of the right face */}
+      <g className="pm-rays">
+        {RAYS.map((c, i) => (
+          <path key={c} className="pm-ray" style={{ animationDelay: `${i * 0.18}s` }} d={`M27.6 ${15.2 + i * 0.9}L52 ${8 + i * 4.4}`} stroke={c} />
+        ))}
+      </g>
+      <path d="M22 4L35 27H9z" fill="url(#pm-glass)" />
+      <g clipPath="url(#pm-clip)">
+        <rect className="pm-shine" x="-14" y="0" width="12" height="32" fill="url(#pm-shine)" transform="skewX(-20)" />
+      </g>
+      <path d="M22 4L35 27H9z" fill="none" stroke="#0d1b2e" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M15.1 16.4L28.3 15.6" stroke="#0d1b2e" strokeWidth="1" opacity=".35" />
     </svg>
   );
 }

@@ -4,6 +4,8 @@ import { CRITERIA, DEFAULT_WEIGHTS, scoreModels, type CriterionId, type Weights 
 import { num } from '../lib/format';
 import { TASKS, taskById } from '../lib/measures';
 import { href, useParamSetter, useRoute } from '../lib/router';
+import { Guide, NextStep } from '../components/Guide';
+import { t } from '../lib/i18n';
 
 // Neutral ink steps for stacked contributions (part-to-whole within one bar, not identity).
 const PART_COLOR: Record<CriterionId, string> = {
@@ -38,41 +40,42 @@ export function Decide() {
   return (
     <div className="wrap">
       <PageHead
-        eyebrow="Decision lab"
-        title="Rank the models by what matters to you"
-        lede="Move the sliders to say how much each thing matters. This is a personal shortlist tool, not a benchmark: it rescales each measure from worst (0) to best (1) among these models and averages them with your weights."
+        eyebrow={t('Decision lab', 'Decidir')}
+        title={t('Rank models by what matters to you', 'Ordená los modelos según lo que te importa')}
+        lede={t('Move the sliders. The list reorders itself. It’s a personal shortlist, not a benchmark.', 'Mové los controles y la lista se reordena. Es un ranking personal, no una prueba oficial.')}
       />
+      <Guide page="decide" />
 
       <div className="grid-2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))', alignItems: 'start' }}>
-        <div className="panel stack" role="group" aria-label="Weights">
-          <label className="field">
-            <span>Your task (sets which people’s-preference category is used)</span>
+        <div className="panel stack" role="group" aria-label={t('Weights', 'Pesos')}>
+          <label className="field" data-step="1">
+            <span>{t('Your task', 'Tu tarea')}</span>
             <select className="select" value={task.id} onChange={(e) => set({ task: e.target.value })}>
-              {TASKS.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.label}
+              {TASKS.map((tk) => (
+                <option key={tk.id} value={tk.id}>
+                  {tk.label}
                 </option>
               ))}
             </select>
           </label>
-          {CRITERIA.map((c) => (
+          {CRITERIA.map((c, ci) => (
             <div key={c.id} className="field">
               <div className="spread" style={{ alignItems: 'center' }}>
-                <label htmlFor={`w-${c.id}`} style={{ fontWeight: 600, fontSize: 'var(--t-sm)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <label htmlFor={`w-${c.id}`} data-step={ci === 0 ? '2' : undefined} style={{ fontWeight: 600, fontSize: 'var(--t-sm)', display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span style={{ width: 10, height: 10, borderRadius: 2, background: PART_COLOR[c.id], border: '1px solid var(--line-strong)' }} aria-hidden="true" />
                   {c.label}
                 </label>
                 <span className="num small" aria-hidden="true">
-                  {weights[c.id] === 0 ? 'off' : `×${weights[c.id]}`}
+                  {weights[c.id] === 0 ? t('off', 'no') : `×${weights[c.id]}`}
                 </span>
               </div>
-              <input id={`w-${c.id}`} type="range" min={0} max={5} step={1} value={weights[c.id]} onChange={(e) => setWeight(c.id, Number(e.target.value))} aria-valuetext={weights[c.id] === 0 ? 'off' : `weight ${weights[c.id]} of 5`} />
+              <input id={`w-${c.id}`} type="range" min={0} max={5} step={1} value={weights[c.id]} onChange={(e) => setWeight(c.id, Number(e.target.value))} aria-valuetext={weights[c.id] === 0 ? t('off', 'apagado') : t(`weight ${weights[c.id]} of 5`, `peso ${weights[c.id]} de 5`)} />
               <span className="muted xs">{c.help}</span>
             </div>
           ))}
           <div className="row">
             <button type="button" className="btn btn-sm" onClick={() => set({ w: null })}>
-              Reset weights
+              {t('Reset weights', 'Restablecer')}
             </button>
           </div>
         </div>
@@ -80,10 +83,10 @@ export function Decide() {
         <div>
           {total === 0 ? (
             <div className="panel empty" role="status">
-              All weights are off. Turn at least one slider up to rank the models.
+              {t('All sliders are off. Turn one up to rank the models.', 'Todos los controles están apagados. Subí alguno para ordenar los modelos.')}
             </div>
           ) : (
-            <ol className="panel" style={{ listStyle: 'none', margin: 0, padding: 'var(--s-4) var(--s-5)' }} aria-label="Ranked shortlist">
+            <ol className="panel" style={{ listStyle: 'none', margin: 0, padding: 'var(--s-4) var(--s-5)' }} aria-label={t('Ranked shortlist', 'Ranking')} data-step="3">
               {scored.map((s, i) => {
                 const low = s.coverage < 0.7;
                 return (
@@ -102,12 +105,12 @@ export function Decide() {
                         .map((p) => {
                           const covered = s.parts.filter((q) => q.normalized !== null && q.weight > 0).reduce((a, q) => a + q.weight, 0);
                           const w = ((p.normalized! * p.weight) / covered) * 100;
-                          return w > 0 ? <span key={p.criterion} style={{ width: `${w}%`, background: PART_COLOR[p.criterion] }} title={`${CRITERIA.find((c) => c.id === p.criterion)!.label}: ${num(w, 1)} points`} /> : null;
+                          return w > 0 ? <span key={p.criterion} style={{ width: `${w}%`, background: PART_COLOR[p.criterion] }} title={`${CRITERIA.find((c) => c.id === p.criterion)!.label}: ${num(w, 1)} ${t('points', 'puntos')}`} /> : null;
                         })}
                     </div>
                     {low && (
                       <p className="xs" style={{ marginTop: 6, marginLeft: 30, color: 'var(--warn)', display: 'flex', gap: 6, alignItems: 'center' }}>
-                        <Icon name="alert" size={13} /> Based on {Math.round(s.coverage * 100)}% of your weights. Missing:{' '}
+                        <Icon name="alert" size={13} /> {t(`Based on ${Math.round(s.coverage * 100)}% of your weights. Missing:`, `Basado en el ${Math.round(s.coverage * 100)}% de tus pesos. Falta:`)}{' '}
                         {s.parts.filter((p) => p.weight > 0 && p.normalized === null).map((p) => CRITERIA.find((c) => c.id === p.criterion)!.label.toLowerCase()).join(', ')}.
                       </p>
                     )}
@@ -117,23 +120,24 @@ export function Decide() {
             </ol>
           )}
           <details className="panel" style={{ marginTop: 'var(--s-4)' }}>
-            <summary>How the score is calculated</summary>
+            <summary>{t('How the score is calculated', 'Cómo se calcula el puntaje')}</summary>
             <div className="prose small" style={{ marginTop: 'var(--s-3)' }}>
               <p>
-                <code>score = Σ(weight × rescaled value) ÷ Σ(weights of measures the model has) × 100</code>
+                <code>{t('score = Σ(weight × rescaled value) ÷ Σ(weights of measures the model has) × 100', 'puntaje = Σ(peso × valor reescalado) ÷ Σ(pesos de las medidas que tiene el modelo) × 100')}</code>
               </p>
               <ul>
-                <li>Each measure is rescaled from 0 (worst of the {models.length} models) to 1 (best). Price and context window are rescaled on a log scale, because they span more than 50×.</li>
-                <li>A missing value is skipped, never guessed. The warning shows how much of your weighting a model’s score rests on.</li>
-                <li>Scores only mean something relative to these {models.length} models and these weights. Adding or removing a model changes them.</li>
+                <li>{t(`Each measure goes from 0 (worst of the ${models.length}) to 1 (best). Price and context use a log scale.`, `Cada medida va de 0 (el peor de los ${models.length}) a 1 (el mejor). Precio y contexto usan escala logarítmica.`)}</li>
+                <li>{t('Missing values are skipped, never guessed.', 'Los datos que faltan se saltean, nunca se inventan.')}</li>
+                <li>{t('Scores only mean something next to these models and weights.', 'Los puntajes solo tienen sentido con estos modelos y estos pesos.')}</li>
                 <li>
-                  Benchmarks and people’s votes are combined here because you asked for it with the sliders. Elsewhere PRISM keeps them apart. <a href={href('method')}>Read the method</a>.
+                  {t('Only here are benchmarks and votes combined, because you asked with the sliders.', 'Solo acá se combinan pruebas y votos, porque lo pediste con los controles.')} <a href={href('method')}>{t('Read the method', 'Ver la metodología')}</a>.
                 </li>
               </ul>
             </div>
           </details>
         </div>
       </div>
+      <NextStep page="decide" />
     </div>
   );
 }
