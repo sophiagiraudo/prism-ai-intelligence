@@ -1,7 +1,7 @@
 {
   "source": "lmarena-ai/leaderboard-dataset",
   "license": "CC-BY-4.0",
-  "importedAt": "2026-12-10T02:41:48.153Z",
+  "importedAt": "2026-12-15T06:27:13.975Z",
   "arenas": {
     "text": {
       "config": "text_style_control",
@@ -61,8 +61,8 @@
       "config": "webdev",
       "categories": {
         "overall": {
-          "modelsRanked": 166,
-          "publishDate": "2026-12-08"
+          "modelsRanked": 169,
+          "publishDate": "2026-12-13"
         }
       }
     }
@@ -174,12 +174,12 @@
       },
       "webdev": {
         "overall": {
-          "rating": 1817.2,
-          "lower": 1803.8,
-          "upper": 1830.6,
-          "votes": 2856,
-          "rank": 1,
-          "publishDate": "2026-12-08",
+          "rating": 1816.7,
+          "lower": 1804.1,
+          "upper": 1829.3,
+          "votes": 3259,
+          "rank": 3,
+          "publishDate": "2026-12-13",
           "variant": "Claude Fable 5.2 (xHigh)"
         }
       }
@@ -290,12 +290,12 @@
       },
       "webdev": {
         "overall": {
-          "rating": 1817,
-          "lower": 1807,
-          "upper": 1827,
-          "votes": 5914,
+          "rating": 1817.7,
+          "lower": 1808,
+          "upper": 1827.4,
+          "votes": 6292,
           "rank": 2,
-          "publishDate": "2026-12-08",
+          "publishDate": "2026-12-13",
           "variant": "Claude Opus 5.5 (Max)"
         }
       }
@@ -406,12 +406,12 @@
       },
       "webdev": {
         "overall": {
-          "rating": 1772,
-          "lower": 1763.4,
-          "upper": 1780.6,
-          "votes": 7945,
-          "rank": 3,
-          "publishDate": "2026-12-08",
+          "rating": 1771,
+          "lower": 1762.6,
+          "upper": 1779.4,
+          "votes": 8432,
+          "rank": 5,
+          "publishDate": "2026-12-13",
           "variant": "Claude Sonnet 5.5 (xHigh)"
         }
       }
@@ -512,12 +512,12 @@
       "vision": null,
       "webdev": {
         "overall": {
-          "rating": 1593.2,
-          "lower": 1586,
-          "upper": 1600.4,
-          "votes": 10429,
-          "rank": 46,
-          "publishDate": "2026-12-08",
+          "rating": 1595.1,
+          "lower": 1588.1,
+          "upper": 1602,
+          "votes": 11496,
+          "rank": 49,
+          "publishDate": "2026-12-13",
           "variant": "Claude Haiku 5.5 (High)"
         }
       }
@@ -618,12 +618,12 @@
       "vision": null,
       "webdev": {
         "overall": {
-          "rating": 1769.3,
-          "lower": 1757.6,
-          "upper": 1781.1,
-          "votes": 3447,
+          "rating": 1774,
+          "lower": 1763,
+          "upper": 1785,
+          "votes": 4001,
           "rank": 4,
-          "publishDate": "2026-12-08",
+          "publishDate": "2026-12-13",
           "variant": "GPT-6.2 Astra (Max)"
         }
       }
@@ -724,12 +724,12 @@
       "vision": null,
       "webdev": {
         "overall": {
-          "rating": 1752.9,
-          "lower": 1741.2,
-          "upper": 1764.5,
-          "votes": 3481,
-          "rank": 8,
-          "publishDate": "2026-12-08",
+          "rating": 1753.9,
+          "lower": 1742.9,
+          "upper": 1764.9,
+          "votes": 4016,
+          "rank": 9,
+          "publishDate": "2026-12-13",
           "variant": "GPT-6.2 Sol (Max)"
         }
       }
@@ -840,12 +840,12 @@
       },
       "webdev": {
         "overall": {
-          "rating": 1578,
-          "lower": 1572.4,
-          "upper": 1583.7,
-          "votes": 34170,
-          "rank": 54,
-          "publishDate": "2026-12-08",
+          "rating": 1578.9,
+          "lower": 1573.3,
+          "upper": 1584.5,
+          "votes": 35196,
+          "rank": 57,
+          "publishDate": "2026-12-13",
           "variant": "GPT-6 Luna (Max)"
         }
       }
@@ -937,12 +937,12 @@
       "vision": null,
       "webdev": {
         "overall": {
-          "rating": 1758.1,
-          "lower": 1747.3,
-          "upper": 1768.9,
-          "votes": 4255,
+          "rating": 1759.2,
+          "lower": 1748.9,
+          "upper": 1769.4,
+          "votes": 4719,
           "rank": 7,
-          "publishDate": "2026-12-08",
+          "publishDate": "2026-12-13",
           "variant": "Gemini 4 Carbon (High)"
         }
       }
@@ -1043,12 +1043,12 @@
       "vision": null,
       "webdev": {
         "overall": {
-          "rating": 1700.3,
-          "lower": 1689.4,
-          "upper": 1711.2,
-          "votes": 3611,
-          "rank": 14,
-          "publishDate": "2026-12-08",
+          "rating": 1701.5,
+          "lower": 1691.2,
+          "upper": 1711.8,
+          "votes": 4144,
+          "rank": 17,
+          "publishDate": "2026-12-13",
           "variant": "Gemini 4 Hydrogen (xHigh)"
         }
       }
@@ -1159,12 +1159,12 @@
       },
       "webdev": {
         "overall": {
-          "rating": 1584.3,
-          "lower": 1578.2,
-          "upper": 1590.5,
-          "votes": 16467,
-          "rank": 49,
-          "publishDate": "2026-12-08",
+          "rating": 1584.8,
+          "lower": 1578.7,
+          "upper": 1590.8,
+          "votes": 16946,
+          "rank": 52,
+          "publishDate": "2026-12-13",
           "variant": "Gemini 3.8 Flash (High)"
         }
       }
@@ -1275,12 +1275,12 @@
       },
       "webdev": {
         "overall": {
-          "rating": 1658.7,
-          "lower": 1652.8,
-          "upper": 1664.6,
-          "votes": 22094,
-          "rank": 24,
-          "publishDate": "2026-12-08",
+          "rating": 1655.9,
+          "lower": 1650.3,
+          "upper": 1661.5,
+          "votes": 25011,
+          "rank": 28,
+          "publishDate": "2026-12-13",
           "variant": "DeepSeek-V4.1-Flash-20261017 (Max)"
         }
       }
